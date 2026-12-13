@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1012">
+<meta name="description" content="Descarga NEXO Live, edición gratuita: estudio de emisión local para Mac y Linux.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>Descargar NEXO Live</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+  :root { color-scheme: dark; --bg:#0a1012; --card:#11191b; --line:#26373f; --text:#e8eef0; --muted:#a4b2b5; --accent:#c3f86b; --accent-ink:#11191b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  a { color:var(--accent); }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:6px; }
+  main { max-width:980px; margin:0 auto; padding:48px 20px 64px; }
+  header { display:flex; align-items:center; gap:14px; }
+  header img { width:44px; height:44px; }
+  h1 { font-size:clamp(28px,5vw,40px); line-height:1.15; margin:28px 0 10px; }
+  .lead { color:var(--muted); max-width:62ch; margin:0; }
+  .version { margin:18px 0 0; color:var(--muted); font-size:14px; min-height:1.5em; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-top:32px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; display:flex; flex-direction:column; gap:12px; }
+  .card.recommended { border-color:var(--accent); }
+  .card h2 { font-size:20px; margin:0; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .tag { font-size:12px; font-weight:600; color:var(--accent-ink); background:var(--accent); border-radius:999px; padding:2px 9px; }
+  .card p { margin:0; color:var(--muted); font-size:14px; }
+  .btn { display:inline-block; text-align:center; text-decoration:none; font-weight:600; border-radius:10px; padding:12px 16px; background:var(--accent); color:var(--accent-ink); }
+  .btn.secondary { background:transparent; color:var(--text); border:1px solid var(--line); }
+  .btn[aria-disabled="true"] { background:#1f3038; color:var(--muted); pointer-events:none; }
+  .size { font-size:13px; color:var(--muted); }
+  section.help { margin-top:44px; }
+  section.help h2 { font-size:20px; margin:0 0 12px; }
+  details { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 18px; margin-top:10px; }
+  summary { cursor:pointer; font-weight:600; }
+  details p, details li { color:var(--muted); font-size:15px; }
+  code { background:#1f3038; border-radius:6px; padding:1px 6px; font-size:14px; overflow-wrap:anywhere; }
+  footer { margin-top:48px; color:var(--muted); font-size:13px; border-top:1px solid var(--line); padding-top:18px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="favicon.svg" alt="" width="44" height="44">
+    <strong>NEXO Live</strong>
+  </header>
+
+  <h1>Descarga NEXO Live</h1>
+  <p class="lead">Estudio de emisión local, gratuito: emite, graba y personaliza tu canal desde tu ordenador. Para actualizar no hace falta volver a esta página: en la app, <strong>Configuración → Canal → Actualizaciones</strong>, cuando tú lo pidas.</p>
+  <p class="version" id="version" role="status" aria-live="polite">Buscando la última versión…</p>
+
+  <div class="grid">
+    <article class="card" data-os="mac" aria-labelledby="mac-title">
+      <h2 id="mac-title">macOS</h2>
+      <p>Mac con Apple Silicon (M1 o posterior). Instalador <code>.dmg</code>.</p>
+      <a class="btn" data-asset="mac" href="https://github.com/elMerra/nexo-live-releases/releases/latest">Descargar para Mac</a>
+      <span class="size" data-size="mac"></span>
+    </article>
+
+    <article class="card" data-os="windows" aria-labelledby="win-title">
+      <h2 id="win-title">Windows</h2>
+      <p>Todavía no hay una versión para Windows probada en un equipo real. Aparecerá aquí cuando se publique.</p>
+      <a class="btn" data-asset="windows" role="link" aria-disabled="true">Aún no disponible: Windows</a>
+      <span class="size" data-size="windows"></span>
+    </article>
+
+    <article class="card" data-os="linux" aria-labelledby="linux-title">
+      <h2 id="linux-title">Linux</h2>
+      <p>x86_64. <code>AppImage</code> (se actualiza desde la app) o paquete <code>.deb</code> (actualización manual).</p>
+      <a class="btn" data-asset="appimage" href="https://github.com/elMerra/nexo-live-releases/releases/latest">Descargar AppImage</a>
+      <a class="btn secondary" data-asset="deb" href="https://github.com/elMerra/nexo-live-releases/releases/latest">Descargar .deb</a>
+      <span class="size" data-size="linux"></span>
+    </article>
+  </div>
+
+  <section class="help" aria-labelledby="help-title">
+    <h2 id="help-title">Antes de abrirla</h2>
+    <details>
+      <summary>macOS: «no se puede verificar el desarrollador»</summary>
+      <p>Esta edición no tiene firma de Apple (Developer ID) ni notarización. La primera vez: abre el <code>.dmg</code>, arrastra NEXO Live a Aplicaciones, intenta abrirla y después ve a <strong>Ajustes del Sistema → Privacidad y seguridad</strong> y pulsa <strong>Abrir igualmente</strong>. Solo hace falta una vez.</p>
+    </details>
+    <details>
+      <summary>Linux: abrir el AppImage</summary>
+      <p>Dale permiso de ejecución (<code>chmod +x NEXO-Live-*.AppImage</code>) y ábrelo. Con el <code>.deb</code>: <code>sudo apt install ./NEXO-Live-*-linux-amd64.deb</code>.</p>
+    </details>
+    <details>
+      <summary>Comprobar que la descarga está intacta</summary>
+      <p>Cada versión publica <code>SHA256SUMS-&lt;versión&gt;.txt</code> junto a los instaladores. Desde la carpeta de la descarga:</p>
+      <ul>
+        <li>macOS: <code>shasum -a 256 -c --ignore-missing SHA256SUMS-*.txt</code></li>
+        <li>Linux: <code>sha256sum -c --ignore-missing SHA256SUMS-*.txt</code></li>
+      </ul>
+      <p><a id="sums" href="https://github.com/elMerra/nexo-live-releases/releases/latest">Ver todos los archivos de la versión</a></p>
+    </details>
+  </section>
+
+  <footer>
+    NEXO Live · edición gratuita, sin cobros. Esta página no usa cookies ni analítica. Está alojada en GitHub Pages y consulta la API pública de GitHub para mostrar la última versión, así que GitHub recibe la dirección IP de quien la visita, como en cualquier web.
+    <a href="https://github.com/elMerra/nexo-live-releases/releases">Versiones anteriores</a>
+  </footer>
+</main>
+<script>
+(() => {
+  'use strict';
+  const REPO = 'elMerra/nexo-live-releases';
+  const status = document.getElementById('version');
+
+  // Recommend the visitor's system: move its card first and mark it.
+  const ua = navigator.userAgent || '';
+  const os = /Mac/i.test(ua) && !/iPhone|iPad/i.test(ua) ? 'mac' : /Windows/i.test(ua) ? 'windows' : /Linux|X11/i.test(ua) && !/Android/i.test(ua) ? 'linux' : '';
+  const card = os && document.querySelector('[data-os="' + os + '"]');
+  if (card) {
+    card.classList.add('recommended');
+    const tag = document.createElement('span');
+    tag.className = 'tag';
+    tag.textContent = 'Tu sistema';
+    card.querySelector('h2').appendChild(tag);
+    card.parentNode.prepend(card);
+  }
+
+  const patterns = {
+    mac: /^NEXO-Live-\d+\.\d+\.\d+-arm64(?:-sin-firma)?\.dmg$/,
+    windows: /^NEXO-Live-\d+\.\d+\.\d+-windows-x64(?:-sin-firma)?\.exe$/,
+    appimage: /^NEXO-Live-\d+\.\d+\.\d+-linux-x86_64\.AppImage$/,
+    deb: /^NEXO-Live-\d+\.\d+\.\d+-linux-amd64\.deb$/
+  };
+  // Compare the normalised URL, not the raw text: only this repo's release downloads, ending in the asset name.
+  function isOwnDownload(value, name) {
+    try {
+      const u = new URL(value);
+      return u.origin === 'https://github.com' && u.pathname.startsWith('/' + REPO + '/releases/download/') && u.pathname.endsWith('/' + name) && !u.search && !u.hash;
+    } catch { return false; }
+  }
+  const mb = bytes => (bytes / 1e6).toLocaleString('es-ES', { maximumFractionDigits: 0 }) + ' MB';
+  const pick = (assets, re) => assets
+    .filter(a => re.test(a.name) && isOwnDownload(a.browser_download_url, a.name))
+    .sort((a, b) => Number(a.name.includes('-sin-firma')) - Number(b.name.includes('-sin-firma')))[0]; // signed build first
+
+  function unavailable(link) {
+    link.removeAttribute('href');
+    link.setAttribute('aria-disabled', 'true');
+    link.setAttribute('role', 'link');
+    link.textContent = link.textContent.replace(/^Descargar/, 'Aún no disponible:').replace('para ', '');
+  }
+
+  fetch('https://api.github.com/repos/' + REPO + '/releases/latest', { headers: { Accept: 'application/vnd.github+json' }, credentials: 'omit', referrerPolicy: 'no-referrer' })
+    .then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+    .then(release => {
+      const assets = Array.isArray(release.assets) ? release.assets : [];
+      const version = String(release.tag_name || '').replace(/^v/, '');
+      const date = release.published_at ? new Date(release.published_at).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+      status.textContent = /^\d+\.\d+\.\d+$/.test(version) ? 'Última versión: ' + version + (date ? ' · ' + date : '') : 'Última versión disponible en GitHub.';
+      const sizes = { mac: [], windows: [], linux: [] };
+      for (const [key, re] of Object.entries(patterns)) {
+        const link = document.querySelector('[data-asset="' + key + '"]');
+        const asset = pick(assets, re);
+        if (!asset) { if (link.hasAttribute('href')) unavailable(link); continue; }
+        if (key === 'windows') link.textContent = 'Descargar para Windows';
+        link.removeAttribute('aria-disabled');
+        link.removeAttribute('role');
+        link.href = asset.browser_download_url;
+        link.setAttribute('download', '');
+        const group = key === 'appimage' || key === 'deb' ? 'linux' : key;
+        sizes[group].push((key === 'deb' ? '.deb ' : key === 'appimage' ? 'AppImage ' : '') + mb(asset.size));
+      }
+      for (const [group, list] of Object.entries(sizes)) document.querySelector('[data-size="' + group + '"]').textContent = list.join(' · ');
+    })
+    .catch(() => {
+      status.textContent = 'No se pudo consultar la última versión. Los botones abren la página de descargas de GitHub.';
+    });
+})();
+</script>
+</body>
+</html>
