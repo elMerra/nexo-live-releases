@@ -4,86 +4,306 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0a1012">
-<meta name="description" content="Descarga NEXO Live, edición gratuita: estudio de emisión local para Mac y Linux.">
+<meta name="description" content="Descarga NEXO Live, edición gratuita: estudio de emisión local con tu propio canal, para Mac y Linux.">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
 <title>Descargar NEXO Live</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
-  :root { color-scheme: dark; --bg:#0a1012; --card:#11191b; --line:#26373f; --text:#e8eef0; --muted:#a4b2b5; --accent:#c3f86b; --accent-ink:#11191b; }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  :root { color-scheme: dark; --bg:#0a1012; --bg2:#0d1517; --card:#11191b; --card2:#152024; --line:#26373f; --text:#e8eef0; --muted:#a4b2b5; --accent:#c3f86b; --accent2:#7ad7f0; --pink:#ff7ab6; --accent-ink:#11191b; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } *, *::before, *::after { animation:none !important; transition:none !important; } }
+  body { margin:0; background:radial-gradient(1200px 600px at 85% -10%, rgba(122,215,240,.12), transparent 60%), radial-gradient(900px 500px at -10% 10%, rgba(195,248,107,.10), transparent 60%), var(--bg); color:var(--text); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
   a { color:var(--accent); }
-  a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:6px; }
-  main { max-width:980px; margin:0 auto; padding:48px 20px 64px; }
-  header { display:flex; align-items:center; gap:14px; }
-  header img { width:44px; height:44px; }
-  h1 { font-size:clamp(28px,5vw,40px); line-height:1.15; margin:28px 0 10px; }
-  .lead { color:var(--muted); max-width:62ch; margin:0; }
-  .version { margin:18px 0 0; color:var(--muted); font-size:14px; min-height:1.5em; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-top:32px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; display:flex; flex-direction:column; gap:12px; }
-  .card.recommended { border-color:var(--accent); }
-  .card h2 { font-size:20px; margin:0; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-  .tag { font-size:12px; font-weight:600; color:var(--accent-ink); background:var(--accent); border-radius:999px; padding:2px 9px; }
-  .card p { margin:0; color:var(--muted); font-size:14px; }
-  .btn { display:inline-block; text-align:center; text-decoration:none; font-weight:600; border-radius:10px; padding:12px 16px; background:var(--accent); color:var(--accent-ink); }
-  .btn.secondary { background:transparent; color:var(--text); border:1px solid var(--line); }
-  .btn[aria-disabled="true"] { background:#1f3038; color:var(--muted); pointer-events:none; }
-  .size { font-size:13px; color:var(--muted); }
-  section.help { margin-top:44px; }
-  section.help h2 { font-size:20px; margin:0 0 12px; }
-  details { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 18px; margin-top:10px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:8px; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 22px; }
+  .skip { position:absolute; left:-9999px; } .skip:focus { left:16px; top:12px; background:var(--accent); color:var(--accent-ink); padding:8px 12px; border-radius:8px; z-index:9; }
+  nav { display:flex; align-items:center; justify-content:space-between; padding:22px 0; }
+  .brand { display:flex; align-items:center; gap:10px; color:var(--text); text-decoration:none; font-weight:700; letter-spacing:.2px; }
+  .brand img { width:36px; height:36px; }
+  nav ul { list-style:none; display:flex; gap:22px; margin:0; padding:0; font-size:15px; }
+  nav ul a { color:var(--muted); text-decoration:none; } nav ul a:hover { color:var(--text); }
+  @media (max-width:640px) { nav ul { display:none; } }
+
+  .hero { display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:center; padding:36px 0 64px; }
+  @media (max-width:900px) { .hero { grid-template-columns:1fr; padding-top:12px; } }
+  .eyebrow { display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:var(--accent); background:rgba(195,248,107,.08); border:1px solid rgba(195,248,107,.25); border-radius:999px; padding:4px 12px; }
+  .dot { width:8px; height:8px; border-radius:50%; background:#ff4d6d; box-shadow:0 0 0 4px rgba(255,77,109,.18); }
+  h1 { font-size:clamp(34px,5.6vw,58px); line-height:1.05; margin:18px 0 16px; letter-spacing:-.02em; }
+  h1 .grad { background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lead { color:var(--muted); font-size:18px; max-width:56ch; margin:0; }
+  .cta { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; align-items:center; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; text-decoration:none; font-weight:700; border-radius:12px; padding:13px 20px; background:var(--accent); color:var(--accent-ink); border:1px solid transparent; transition:transform .15s ease, box-shadow .15s ease; }
+  .btn:hover { transform:translateY(-1px); box-shadow:0 8px 24px rgba(195,248,107,.22); }
+  .btn.big { font-size:17px; padding:15px 24px; }
+  .btn.secondary { background:transparent; color:var(--text); border-color:var(--line); }
+  .btn.secondary:hover { box-shadow:none; border-color:#3a5260; }
+  .btn[hidden] { display:none; }
+  .btn[aria-disabled="true"] { background:#1f3038; color:var(--muted); pointer-events:none; box-shadow:none; transform:none; }
+  .btn svg { width:20px; height:20px; flex:none; }
+  .version { margin:14px 0 0; color:var(--muted); font-size:14px; min-height:1.5em; }
+  .hero-art { width:100%; height:auto; filter:drop-shadow(0 30px 60px rgba(0,0,0,.45)); }
+  .float { animation:float 6s ease-in-out infinite; transform-origin:center; }
+  @keyframes float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-6px); } }
+  .blink { animation:blink 1.6s steps(2,start) infinite; }
+  @keyframes blink { to { visibility:hidden; } }
+
+  section { padding:56px 0; }
+  .section-title { font-size:clamp(26px,3.6vw,36px); margin:0 0 8px; letter-spacing:-.01em; }
+  .section-lead { color:var(--muted); margin:0 0 28px; max-width:62ch; }
+
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  @media (max-width:900px) { .grid { grid-template-columns:1fr; } }
+  .card { position:relative; background:linear-gradient(180deg,var(--card2),var(--card)); border:1px solid var(--line); border-radius:18px; padding:22px; display:flex; flex-direction:column; gap:12px; overflow:hidden; }
+  .card.recommended { border-color:var(--accent); box-shadow:0 0 0 1px rgba(195,248,107,.25), 0 18px 40px rgba(195,248,107,.08); }
+  .card .art { height:150px; display:grid; place-items:center; border-radius:12px; background:radial-gradient(240px 120px at 50% 100%, rgba(122,215,240,.14), transparent 70%), #0e171a; border:1px solid #1c2a30; }
+  .card .art svg { height:128px; width:auto; }
+  .card h3 { font-size:21px; margin:6px 0 0; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .tag { font-size:12px; font-weight:700; color:var(--accent-ink); background:var(--accent); border-radius:999px; padding:2px 10px; }
+  .card p { margin:0; color:var(--muted); font-size:14.5px; }
+  .size { font-size:13px; color:var(--muted); min-height:1.2em; }
+  .card .btns { display:flex; flex-direction:column; gap:10px; margin-top:auto; }
+
+  .features { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  @media (max-width:900px) { .features { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px) { .features { grid-template-columns:1fr; } }
+  .feature { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; }
+  .feature svg { width:40px; height:40px; }
+  .feature h3 { margin:12px 0 6px; font-size:17px; }
+  .feature p { margin:0; color:var(--muted); font-size:14.5px; }
+
+  .steps { counter-reset:step; display:grid; grid-template-columns:repeat(3,1fr); gap:16px; list-style:none; padding:0; margin:0; }
+  @media (max-width:900px) { .steps { grid-template-columns:1fr; } }
+  .steps li { counter-increment:step; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px 20px 20px 66px; position:relative; color:var(--muted); font-size:15px; }
+  .steps li::before { content:counter(step); position:absolute; left:18px; top:18px; width:34px; height:34px; border-radius:10px; display:grid; place-items:center; font-weight:800; color:var(--accent-ink); background:var(--accent); }
+  .steps strong { color:var(--text); display:block; margin-bottom:4px; }
+
+  details { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 18px; margin-top:10px; }
   summary { cursor:pointer; font-weight:600; }
   details p, details li { color:var(--muted); font-size:15px; }
   code { background:#1f3038; border-radius:6px; padding:1px 6px; font-size:14px; overflow-wrap:anywhere; }
-  footer { margin-top:48px; color:var(--muted); font-size:13px; border-top:1px solid var(--line); padding-top:18px; }
+  footer { margin-top:24px; padding:26px 0 48px; color:var(--muted); font-size:13px; border-top:1px solid var(--line); }
+  footer p { margin:4px 0; }
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <img src="favicon.svg" alt="" width="44" height="44">
-    <strong>NEXO Live</strong>
+<a class="skip" href="#descargas">Ir a las descargas</a>
+<div class="wrap">
+  <nav aria-label="Principal">
+    <a class="brand" href="#"><img src="favicon.svg" alt="" width="36" height="36">NEXO Live</a>
+    <ul>
+      <li><a href="#descargas">Descargas</a></li>
+      <li><a href="#funciones">Qué incluye</a></li>
+      <li><a href="#ayuda">Ayuda</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span> Edición gratuita · sin anuncios ni cobros</span>
+      <h1>Tu estudio de directo y <span class="grad">tu propio canal</span>, en tu ordenador.</h1>
+      <p class="lead">Compón escenas con pantalla, cámara y micrófono, emite, graba y personaliza tu canal con chat, puntos y recompensas para tu comunidad. Sin cuentas de terceros.</p>
+      <div class="cta">
+        <a class="btn big" id="primary" href="#descargas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+          <span id="primary-label">Descargar NEXO Live</span>
+        </a>
+        <a class="btn secondary" href="#descargas">Otros sistemas</a>
+      </div>
+      <p class="version" id="version" role="status" aria-live="polite">Buscando la última versión…</p>
+    </div>
+
+    <!-- Original illustration: the studio with scenes, a live preview and the channel chat. -->
+    <svg class="hero-art" viewBox="0 0 560 420" role="img" aria-labelledby="hero-art-title">
+      <title id="hero-art-title">Ilustración del estudio de NEXO Live con vista previa en directo, escenas y chat</title>
+      <defs>
+        <linearGradient id="g-screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b3b46"/><stop offset="1" stop-color="#0f2229"/></linearGradient>
+        <linearGradient id="g-glow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c3f86b"/><stop offset="1" stop-color="#7ad7f0"/></linearGradient>
+        <linearGradient id="g-hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d5a46"/><stop offset="1" stop-color="#173126"/></linearGradient>
+      </defs>
+      <rect x="20" y="30" width="520" height="340" rx="22" fill="#101a1d" stroke="#26373f" stroke-width="2"/>
+      <circle cx="48" cy="56" r="6" fill="#ff5f57"/><circle cx="68" cy="56" r="6" fill="#febc2e"/><circle cx="88" cy="56" r="6" fill="#28c840"/>
+      <rect x="120" y="48" width="140" height="16" rx="8" fill="#1c2a30"/>
+      <!-- preview -->
+      <rect x="44" y="82" width="340" height="196" rx="14" fill="url(#g-screen)"/>
+      <circle cx="320" cy="128" r="22" fill="#f6d56b" opacity=".9"/>
+      <path d="M44 250 C110 190 160 214 214 196 C270 178 320 214 384 190 L384 264 Q384 278 370 278 L58 278 Q44 278 44 264 Z" fill="url(#g-hill)"/>
+      <rect x="64" y="100" width="58" height="22" rx="6" fill="#ff4d6d"/>
+      <circle cx="78" cy="111" r="4" fill="#fff" class="blink"/>
+      <text x="88" y="116" font-family="system-ui,sans-serif" font-size="12" font-weight="800" fill="#fff">LIVE</text>
+      <!-- camera bubble -->
+      <g class="float">
+        <rect x="290" y="198" width="80" height="66" rx="12" fill="#0b1316" stroke="url(#g-glow)" stroke-width="2.5"/>
+        <circle cx="330" cy="222" r="12" fill="#ffcf9e"/>
+        <path d="M308 258 C312 238 348 238 352 258 Z" fill="#7ad7f0"/>
+      </g>
+      <!-- scenes -->
+      <g font-family="system-ui,sans-serif" font-size="11" fill="#a4b2b5">
+        <rect x="44" y="292" width="100" height="60" rx="10" fill="#152024" stroke="#c3f86b" stroke-width="2"/>
+        <rect x="54" y="302" width="80" height="30" rx="5" fill="#1b3b46"/>
+        <text x="54" y="346">Partida</text>
+        <rect x="156" y="292" width="100" height="60" rx="10" fill="#152024" stroke="#26373f" stroke-width="2"/>
+        <rect x="166" y="302" width="80" height="30" rx="5" fill="#2a2140"/>
+        <text x="166" y="346">Charla</text>
+        <rect x="268" y="292" width="100" height="60" rx="10" fill="#152024" stroke="#26373f" stroke-width="2"/>
+        <rect x="278" y="302" width="80" height="30" rx="5" fill="#3a2a1d"/>
+        <text x="278" y="346">Pausa</text>
+      </g>
+      <!-- chat -->
+      <rect x="398" y="82" width="122" height="270" rx="14" fill="#152024" stroke="#26373f" stroke-width="2"/>
+      <text x="412" y="104" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#e8eef0">Chat</text>
+      <g class="float" style="animation-delay:-2s">
+        <rect x="410" y="116" width="96" height="30" rx="9" fill="#1f3038"/><rect x="418" y="125" width="44" height="5" rx="2.5" fill="#c3f86b"/><rect x="418" y="134" width="70" height="5" rx="2.5" fill="#5b6f76"/>
+        <rect x="410" y="154" width="96" height="30" rx="9" fill="#1f3038"/><rect x="418" y="163" width="36" height="5" rx="2.5" fill="#ff7ab6"/><rect x="418" y="172" width="60" height="5" rx="2.5" fill="#5b6f76"/>
+        <rect x="410" y="192" width="96" height="30" rx="9" fill="#1f3038"/><rect x="418" y="201" width="50" height="5" rx="2.5" fill="#7ad7f0"/><rect x="418" y="210" width="74" height="5" rx="2.5" fill="#5b6f76"/>
+      </g>
+      <rect x="410" y="300" width="96" height="38" rx="10" fill="#0e171a" stroke="#26373f"/>
+      <path d="M424 319 h40" stroke="#5b6f76" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="490" cy="319" r="10" fill="#c3f86b"/>
+      <!-- sparkles -->
+      <path d="M520 22 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#c3f86b" class="float"/>
+      <path d="M14 330 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#7ad7f0" class="float" style="animation-delay:-3s"/>
+    </svg>
   </header>
+</div>
 
-  <h1>Descarga NEXO Live</h1>
-  <p class="lead">Estudio de emisión local, gratuito: emite, graba y personaliza tu canal desde tu ordenador. Para actualizar no hace falta volver a esta página: en la app, <strong>Configuración → Canal → Actualizaciones</strong>, cuando tú lo pidas.</p>
-  <p class="version" id="version" role="status" aria-live="polite">Buscando la última versión…</p>
+<section id="descargas" aria-labelledby="dl-title">
+  <div class="wrap">
+    <h2 class="section-title" id="dl-title">Descargas</h2>
+    <p class="section-lead">Elige tu sistema. La app se actualiza después desde <strong>Configuración → Canal → Actualizaciones</strong>, cuando tú lo pidas.</p>
+    <div class="grid" id="os-grid">
+      <article class="card" data-os="mac" aria-labelledby="mac-title">
+        <div class="art" aria-hidden="true">
+          <!-- Original drawing of a laptop (no trademarks). -->
+          <svg viewBox="0 0 220 140">
+            <rect x="40" y="14" width="140" height="92" rx="9" fill="#1c2a30" stroke="#8fa3a9" stroke-width="3"/>
+            <rect x="50" y="24" width="120" height="72" rx="4" fill="#1b3b46"/>
+            <path d="M50 84 C80 60 104 74 124 64 C144 54 156 66 170 58 L170 96 L50 96 Z" fill="#2d5a46"/>
+            <circle cx="148" cy="42" r="8" fill="#f6d56b"/>
+            <rect x="58" y="31" width="26" height="10" rx="3" fill="#ff4d6d"/>
+            <path d="M18 108 H202 L192 122 Q190 126 184 126 H36 Q30 126 28 122 Z" fill="#c9d3d6"/>
+            <rect x="92" y="108" width="36" height="5" rx="2.5" fill="#97a5a9"/>
+          </svg>
+        </div>
+        <h3 id="mac-title">macOS</h3>
+        <p>Mac con Apple Silicon (M1 o posterior). Instalador <code>.dmg</code>.</p>
+        <div class="btns">
+          <a class="btn" data-asset="mac" href="https://github.com/elMerra/nexo-live-releases/releases/latest">Descargar para Mac</a>
+        </div>
+        <span class="size" data-size="mac"></span>
+      </article>
 
-  <div class="grid">
-    <article class="card" data-os="mac" aria-labelledby="mac-title">
-      <h2 id="mac-title">macOS</h2>
-      <p>Mac con Apple Silicon (M1 o posterior). Instalador <code>.dmg</code>.</p>
-      <a class="btn" data-asset="mac" href="https://github.com/elMerra/nexo-live-releases/releases/latest">Descargar para Mac</a>
-      <span class="size" data-size="mac"></span>
-    </article>
+      <article class="card" data-os="windows" aria-labelledby="win-title">
+        <div class="art" aria-hidden="true">
+          <!-- Original drawing of a desktop monitor with tiled windows (no trademarks). -->
+          <svg viewBox="0 0 220 140">
+            <rect x="30" y="12" width="160" height="100" rx="8" fill="#1c2a30" stroke="#8fa3a9" stroke-width="3"/>
+            <rect x="40" y="22" width="140" height="80" rx="3" fill="#123a5a"/>
+            <rect x="52" y="32" width="54" height="30" rx="3" fill="#3ea6ff"/>
+            <rect x="112" y="32" width="56" height="30" rx="3" fill="#62b8ff"/>
+            <rect x="52" y="66" width="54" height="28" rx="3" fill="#62b8ff"/>
+            <rect x="112" y="66" width="56" height="28" rx="3" fill="#3ea6ff"/>
+            <rect x="98" y="112" width="24" height="14" fill="#8fa3a9"/>
+            <rect x="74" y="124" width="72" height="7" rx="3.5" fill="#c9d3d6"/>
+          </svg>
+        </div>
+        <h3 id="win-title">Windows</h3>
+        <p id="win-note">Versión de prueba, todavía no comprobada en un PC con Windows real. Consulta la página de GitHub para ver si la última versión la incluye.</p>
+        <div class="btns">
+          <a class="btn" data-asset="windows" href="https://github.com/elMerra/nexo-live-releases/releases/latest">Descargar para Windows (prueba)</a>
+          <a class="btn secondary" data-asset="winzip" role="link" aria-disabled="true" hidden>Descargar .zip</a>
+        </div>
+        <span class="size" data-size="windows"></span>
+      </article>
 
-    <article class="card" data-os="windows" aria-labelledby="win-title">
-      <h2 id="win-title">Windows</h2>
-      <p>Todavía no hay una versión para Windows probada en un equipo real. Aparecerá aquí cuando se publique.</p>
-      <a class="btn" data-asset="windows" role="link" aria-disabled="true">Aún no disponible: Windows</a>
-      <span class="size" data-size="windows"></span>
-    </article>
-
-    <article class="card" data-os="linux" aria-labelledby="linux-title">
-      <h2 id="linux-title">Linux</h2>
-      <p>x86_64. <code>AppImage</code> (se actualiza desde la app) o paquete <code>.deb</code> (actualización manual).</p>
-      <a class="btn" data-asset="appimage" href="https://github.com/elMerra/nexo-live-releases/releases/latest">Descargar AppImage</a>
-      <a class="btn secondary" data-asset="deb" href="https://github.com/elMerra/nexo-live-releases/releases/latest">Descargar .deb</a>
-      <span class="size" data-size="linux"></span>
-    </article>
+      <article class="card" data-os="linux" aria-labelledby="linux-title">
+        <div class="art" aria-hidden="true">
+          <!-- Original drawing of a friendly penguin. -->
+          <svg viewBox="0 0 220 140">
+            <ellipse cx="110" cy="132" rx="52" ry="6" fill="#000" opacity=".35"/>
+            <ellipse cx="110" cy="84" rx="40" ry="46" fill="#1a1f24"/>
+            <ellipse cx="110" cy="94" rx="27" ry="34" fill="#f4f1ea"/>
+            <circle cx="110" cy="42" r="26" fill="#1a1f24"/>
+            <ellipse cx="100" cy="40" rx="7" ry="9" fill="#fff"/><ellipse cx="120" cy="40" rx="7" ry="9" fill="#fff"/>
+            <circle cx="101" cy="42" r="3.5" fill="#1a1f24"/><circle cx="119" cy="42" r="3.5" fill="#1a1f24"/>
+            <path d="M98 54 Q110 46 122 54 Q110 64 98 54 Z" fill="#f5b52e"/>
+            <path d="M72 88 Q60 104 70 118 Q80 104 78 90 Z" fill="#1a1f24"/>
+            <path d="M148 88 Q160 104 150 118 Q140 104 142 90 Z" fill="#1a1f24"/>
+            <path d="M84 124 Q92 114 104 126 Z" fill="#f5b52e"/><path d="M116 126 Q128 114 136 124 Z" fill="#f5b52e"/>
+          </svg>
+        </div>
+        <h3 id="linux-title">Linux</h3>
+        <p>x86_64. <code>AppImage</code> (se actualiza desde la app) o paquete <code>.deb</code> para Debian y Ubuntu (actualización manual).</p>
+        <div class="btns">
+          <a class="btn" data-asset="appimage" href="https://github.com/elMerra/nexo-live-releases/releases/latest">Descargar AppImage</a>
+          <a class="btn secondary" data-asset="deb" href="https://github.com/elMerra/nexo-live-releases/releases/latest">Descargar .deb</a>
+        </div>
+        <span class="size" data-size="linux"></span>
+      </article>
+    </div>
   </div>
+</section>
 
-  <section class="help" aria-labelledby="help-title">
-    <h2 id="help-title">Antes de abrirla</h2>
+<section id="funciones" aria-labelledby="feat-title">
+  <div class="wrap">
+    <h2 class="section-title" id="feat-title">Qué incluye</h2>
+    <p class="section-lead">Todo funciona en tu ordenador. Las funciones que aún no están publicadas no aparecen aquí.</p>
+    <div class="features">
+      <article class="feature">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="7" width="34" height="22" rx="5" fill="#1b3b46" stroke="#7ad7f0" stroke-width="2"/><circle cx="29" cy="14" r="4" fill="#f6d56b"/><rect x="8" y="12" width="10" height="5" rx="2" fill="#ff4d6d"/><path d="M14 33h12" stroke="#7ad7f0" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <h3>Estudio de emisión</h3>
+        <p>Pantalla, cámara y micrófono con permisos del sistema, escenas, mezcla de audio con niveles y señal de prueba.</p>
+      </article>
+      <article class="feature">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="#2a1520" stroke="#ff4d6d" stroke-width="2"/><circle cx="20" cy="20" r="7" fill="#ff4d6d"/></svg>
+        <h3>Grabación en disco</h3>
+        <p>Graba el directo en tu equipo, con control de espacio y conservación de lo grabado si algo falla.</p>
+      </article>
+      <article class="feature">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="6" width="32" height="28" rx="6" fill="#152024" stroke="#c3f86b" stroke-width="2"/><rect x="9" y="11" width="22" height="12" rx="3" fill="#1b3b46"/><path d="M9 28h14" stroke="#c3f86b" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <h3>Tu canal personalizable</h3>
+        <p>Dirección propia, colores, plantillas y reproducción del directo con reconexión automática.</p>
+      </article>
+      <article class="feature">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 9h22a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H16l-7 6v-6H6a4 4 0 0 1-4-4V13a4 4 0 0 1 4-4z" fill="#2a1f3a" stroke="#ff7ab6" stroke-width="2"/><circle cx="12" cy="18" r="2" fill="#ff7ab6"/><circle cx="18" cy="18" r="2" fill="#ff7ab6"/><circle cx="24" cy="18" r="2" fill="#ff7ab6"/></svg>
+        <h3>Comunidad</h3>
+        <p>Chat, seguidores, puntos y recompensas gratuitas, con moderadores, bloqueos y avisos.</p>
+      </article>
+      <article class="feature">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M33 20a13 13 0 1 1-4-9.4" fill="none" stroke="#7ad7f0" stroke-width="3" stroke-linecap="round"/><path d="M33 6v8h-8" fill="none" stroke="#7ad7f0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Actualizaciones desde la app</h3>
+        <p>Busca, descarga y comprueba cada versión antes de instalarla. Nunca durante un directo o una grabación.</p>
+      </article>
+      <article class="feature">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4l13 5v10c0 8-6 14-13 17C13 33 7 27 7 19V9z" fill="#173126" stroke="#c3f86b" stroke-width="2"/><path d="M14 20l4 4 8-9" fill="none" stroke="#c3f86b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Privacidad</h3>
+        <p>Sin analítica ni telemetría. Tus datos, grabaciones y ajustes se quedan en tu ordenador.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="ayuda" aria-labelledby="help-title">
+  <div class="wrap">
+    <h2 class="section-title" id="help-title">Empieza en tres pasos</h2>
+    <ol class="steps">
+      <li><strong>Descarga</strong>Elige el instalador de tu sistema en esta página.</li>
+      <li><strong>Instala y abre</strong>La primera vez, el sistema puede pedirte confirmación (ver abajo).</li>
+      <li><strong>Crea tu canal</strong>Ponle nombre, elige tus fuentes y pulsa Emitir.</li>
+    </ol>
+
     <details>
       <summary>macOS: «no se puede verificar el desarrollador»</summary>
       <p>Esta edición no tiene firma de Apple (Developer ID) ni notarización. La primera vez: abre el <code>.dmg</code>, arrastra NEXO Live a Aplicaciones, intenta abrirla y después ve a <strong>Ajustes del Sistema → Privacidad y seguridad</strong> y pulsa <strong>Abrir igualmente</strong>. Solo hace falta una vez.</p>
     </details>
     <details>
-      <summary>Linux: abrir el AppImage</summary>
-      <p>Dale permiso de ejecución (<code>chmod +x NEXO-Live-*.AppImage</code>) y ábrelo. Con el <code>.deb</code>: <code>sudo apt install ./NEXO-Live-*-linux-amd64.deb</code>.</p>
+      <summary>Windows: abrir la versión de prueba</summary>
+      <p>Es una versión de prueba que todavía no se ha comprobado en un PC con Windows real. El <code>.exe</code> es portátil: se abre sin instalar nada (este formato suele descomprimirse en cada apertura, así que puede tardar unos segundos). El <code>.zip</code> contiene la misma app: descomprímelo y abre <code>NEXO Live.exe</code>. Al no estar firmado, lo normal es que SmartScreen avise: pulsa «Más información» y luego «Ejecutar de todas formas». En Windows las actualizaciones son manuales: descarga la versión nueva desde esta página.</p>
+    </details>
+    <details>
+      <summary>Linux: abrir el AppImage o instalar el .deb</summary>
+      <p>AppImage: dale permiso de ejecución (<code>chmod +x NEXO-Live-*.AppImage</code>) y ábrelo. En Ubuntu 24.04 se recomienda el <code>.deb</code>: <code>sudo apt install ./NEXO-Live-*-linux-amd64.deb</code>.</p>
     </details>
     <details>
       <summary>Comprobar que la descarga está intacta</summary>
@@ -92,20 +312,24 @@
         <li>macOS: <code>shasum -a 256 -c --ignore-missing SHA256SUMS-*.txt</code></li>
         <li>Linux: <code>sha256sum -c --ignore-missing SHA256SUMS-*.txt</code></li>
       </ul>
-      <p><a id="sums" href="https://github.com/elMerra/nexo-live-releases/releases/latest">Ver todos los archivos de la versión</a></p>
+      <p><a href="https://github.com/elMerra/nexo-live-releases/releases/latest">Ver todos los archivos de la versión</a></p>
     </details>
-  </section>
+  </div>
+</section>
 
+<div class="wrap">
   <footer>
-    NEXO Live · edición gratuita, sin cobros. Esta página no usa cookies ni analítica. Está alojada en GitHub Pages y consulta la API pública de GitHub para mostrar la última versión, así que GitHub recibe la dirección IP de quien la visita, como en cualquier web.
-    <a href="https://github.com/elMerra/nexo-live-releases/releases">Versiones anteriores</a>
+    <p>NEXO Live · edición gratuita, sin cobros. Esta página no usa cookies ni analítica. Está alojada en GitHub Pages y consulta la API pública de GitHub para mostrar la última versión, así que GitHub recibe la dirección IP de quien la visita, como en cualquier web.</p>
+    <p><a href="https://github.com/elMerra/nexo-live-releases/releases">Versiones anteriores</a></p>
   </footer>
-</main>
+</div>
 <script>
 (() => {
   'use strict';
   const REPO = 'elMerra/nexo-live-releases';
   const status = document.getElementById('version');
+  const primary = document.getElementById('primary');
+  const primaryLabel = document.getElementById('primary-label');
 
   // Recommend the visitor's system: move its card first and mark it.
   const ua = navigator.userAgent || '';
@@ -116,16 +340,19 @@
     const tag = document.createElement('span');
     tag.className = 'tag';
     tag.textContent = 'Tu sistema';
-    card.querySelector('h2').appendChild(tag);
+    card.querySelector('h3').appendChild(tag);
     card.parentNode.prepend(card);
   }
 
   const patterns = {
     mac: /^NEXO-Live-\d+\.\d+\.\d+-arm64(?:-sin-firma)?\.dmg$/,
     windows: /^NEXO-Live-\d+\.\d+\.\d+-windows-x64(?:-sin-firma)?\.exe$/,
+    winzip: /^NEXO-Live-\d+\.\d+\.\d+-windows-x64(?:-sin-firma)?\.zip$/,
     appimage: /^NEXO-Live-\d+\.\d+\.\d+-linux-x86_64\.AppImage$/,
     deb: /^NEXO-Live-\d+\.\d+\.\d+-linux-amd64\.deb$/
   };
+  const labels = { mac: 'Descargar para Mac', windows: 'Descargar para Windows (prueba)', appimage: 'Descargar para Linux (AppImage)' };
+  const primaryKey = os === 'linux' ? 'appimage' : os;
   // Compare the normalised URL, not the raw text: only this repo's release downloads, ending in the asset name.
   function isOwnDownload(value, name) {
     try {
@@ -157,13 +384,24 @@
         const link = document.querySelector('[data-asset="' + key + '"]');
         const asset = pick(assets, re);
         if (!asset) { if (link.hasAttribute('href')) unavailable(link); continue; }
-        if (key === 'windows') link.textContent = 'Descargar para Windows';
+        if (key === 'windows') {
+          link.textContent = 'Descargar .exe (prueba)';
+          // Honest label: built from Linux, not yet run on a real Windows PC, and unsigned.
+          document.getElementById('win-note').textContent = 'Versión de prueba portátil (no necesita instalación), sin firma y todavía no comprobada en un PC con Windows real. Al no estar firmada, lo normal es que SmartScreen avise: «Más información» y después «Ejecutar de todas formas».';
+        }
+        if (key === 'winzip') link.hidden = false;
         link.removeAttribute('aria-disabled');
         link.removeAttribute('role');
         link.href = asset.browser_download_url;
         link.setAttribute('download', '');
-        const group = key === 'appimage' || key === 'deb' ? 'linux' : key;
-        sizes[group].push((key === 'deb' ? '.deb ' : key === 'appimage' ? 'AppImage ' : '') + mb(asset.size));
+        const group = key === 'appimage' || key === 'deb' ? 'linux' : key === 'winzip' ? 'windows' : key;
+        sizes[group].push((key === 'deb' ? '.deb ' : key === 'appimage' ? 'AppImage ' : key === 'winzip' ? 'ZIP ' : '') + mb(asset.size));
+        // The hero button downloads directly for the visitor's system when that build exists.
+        if (key === primaryKey) {
+          primary.href = asset.browser_download_url;
+          primary.setAttribute('download', '');
+          primaryLabel.textContent = labels[key] + ' · ' + version;
+        }
       }
       for (const [group, list] of Object.entries(sizes)) document.querySelector('[data-size="' + group + '"]').textContent = list.join(' · ');
     })
