@@ -189,7 +189,7 @@
         <h3 id="mac-title">macOS</h3>
         <p>Mac con Apple Silicon (M1 o posterior). Instalador <code>.dmg</code>.</p>
         <div class="btns">
-          <a class="btn" data-asset="mac" href="https://github.com/elMerra/nexo-live-releases/releases/latest">Descargar para Mac</a>
+          <a class="btn" data-asset="mac" href="https://github.com/elMerra/nexo-live-releases/releases/download/v1.3.0/NEXO-Live-1.3.0-arm64-sin-firma.dmg" download>Descargar para Mac</a>
         </div>
         <span class="size" data-size="mac"></span>
       </article>
@@ -209,10 +209,10 @@
           </svg>
         </div>
         <h3 id="win-title">Windows</h3>
-        <p id="win-note">Versión de prueba, todavía no comprobada en un PC con Windows real. Consulta la página de GitHub para ver si la última versión la incluye.</p>
+        <p id="win-note">Windows de 64 bits (x64). <code>.exe</code> portátil (sin instalación) o <code>.zip</code>. Sin firma: SmartScreen avisará la primera vez.</p>
         <div class="btns">
-          <a class="btn" data-asset="windows" href="https://github.com/elMerra/nexo-live-releases/releases/latest">Descargar para Windows (prueba)</a>
-          <a class="btn secondary" data-asset="winzip" role="link" aria-disabled="true" hidden>Descargar .zip</a>
+          <a class="btn" data-asset="windows" href="https://github.com/elMerra/nexo-live-releases/releases/download/v1.3.0/NEXO-Live-1.3.0-windows-x64-sin-firma.exe" download>Descargar .exe</a>
+          <a class="btn secondary" data-asset="winzip" href="https://github.com/elMerra/nexo-live-releases/releases/download/v1.3.0/NEXO-Live-1.3.0-windows-x64-sin-firma.zip" download>Descargar .zip</a>
         </div>
         <span class="size" data-size="windows"></span>
       </article>
@@ -236,8 +236,8 @@
         <h3 id="linux-title">Linux</h3>
         <p>x86_64. <code>AppImage</code> (se actualiza desde la app) o paquete <code>.deb</code> para Debian y Ubuntu (actualización manual).</p>
         <div class="btns">
-          <a class="btn" data-asset="appimage" href="https://github.com/elMerra/nexo-live-releases/releases/latest">Descargar AppImage</a>
-          <a class="btn secondary" data-asset="deb" href="https://github.com/elMerra/nexo-live-releases/releases/latest">Descargar .deb</a>
+          <a class="btn" data-asset="appimage" href="https://github.com/elMerra/nexo-live-releases/releases/download/v1.3.0/NEXO-Live-1.3.0-linux-x86_64.AppImage" download>Descargar AppImage</a>
+          <a class="btn secondary" data-asset="deb" href="https://github.com/elMerra/nexo-live-releases/releases/download/v1.3.0/NEXO-Live-1.3.0-linux-amd64.deb" download>Descargar .deb</a>
         </div>
         <span class="size" data-size="linux"></span>
       </article>
@@ -298,8 +298,8 @@
       <p>Esta edición no tiene firma de Apple (Developer ID) ni notarización. La primera vez: abre el <code>.dmg</code>, arrastra NEXO Live a Aplicaciones, intenta abrirla y después ve a <strong>Ajustes del Sistema → Privacidad y seguridad</strong> y pulsa <strong>Abrir igualmente</strong>. Solo hace falta una vez.</p>
     </details>
     <details>
-      <summary>Windows: abrir la versión de prueba</summary>
-      <p>Es una versión de prueba que todavía no se ha comprobado en un PC con Windows real. El <code>.exe</code> es portátil: se abre sin instalar nada (este formato suele descomprimirse en cada apertura, así que puede tardar unos segundos). El <code>.zip</code> contiene la misma app: descomprímelo y abre <code>NEXO Live.exe</code>. Al no estar firmado, lo normal es que SmartScreen avise: pulsa «Más información» y luego «Ejecutar de todas formas». En Windows las actualizaciones son manuales: descarga la versión nueva desde esta página.</p>
+      <summary>Windows: abrir NEXO Live</summary>
+      <p>Construida desde Linux; se ha comprobado que arranca en un PC con Windows y el resto de funciones (captura, grabación, emisión) aún se está probando allí. El <code>.exe</code> es portátil: se abre sin instalar nada (este formato suele descomprimirse en cada apertura, así que puede tardar unos segundos). El <code>.zip</code> contiene la misma app: descomprímelo y abre <code>NEXO Live.exe</code>. Al no estar firmado, lo normal es que SmartScreen avise: pulsa «Más información» y luego «Ejecutar de todas formas». En Windows las actualizaciones son manuales: descarga la versión nueva desde esta página.</p>
     </details>
     <details>
       <summary>Linux: abrir el AppImage o instalar el .deb</summary>
@@ -311,6 +311,7 @@
       <ul>
         <li>macOS: <code>shasum -a 256 -c --ignore-missing SHA256SUMS-*.txt</code></li>
         <li>Linux: <code>sha256sum -c --ignore-missing SHA256SUMS-*.txt</code></li>
+        <li>Windows (PowerShell): <code>(Get-FileHash .\NEXO-Live-*-windows-x64-sin-firma.exe).Hash.ToLower()</code> y compara el valor con la línea del archivo en <code>SHA256SUMS-*.txt</code></li>
       </ul>
       <p><a href="https://github.com/elMerra/nexo-live-releases/releases/latest">Ver todos los archivos de la versión</a></p>
     </details>
@@ -327,6 +328,9 @@
 (() => {
   'use strict';
   const REPO = 'elMerra/nexo-live-releases';
+  // Version of the direct links written in the HTML (update them with each release); the script
+  // replaces them with the latest release when the GitHub API answers.
+  const STATIC_VERSION = '1.3.0';
   const status = document.getElementById('version');
   const primary = document.getElementById('primary');
   const primaryLabel = document.getElementById('primary-label');
@@ -351,7 +355,7 @@
     appimage: /^NEXO-Live-\d+\.\d+\.\d+-linux-x86_64\.AppImage$/,
     deb: /^NEXO-Live-\d+\.\d+\.\d+-linux-amd64\.deb$/
   };
-  const labels = { mac: 'Descargar para Mac', windows: 'Descargar para Windows (prueba)', appimage: 'Descargar para Linux (AppImage)' };
+  const labels = { mac: 'Descargar para Mac', windows: 'Descargar para Windows', appimage: 'Descargar para Linux (AppImage)' };
   const primaryKey = os === 'linux' ? 'appimage' : os;
   // Compare the normalised URL, not the raw text: only this repo's release downloads, ending in the asset name.
   function isOwnDownload(value, name) {
@@ -384,12 +388,7 @@
         const link = document.querySelector('[data-asset="' + key + '"]');
         const asset = pick(assets, re);
         if (!asset) { if (link.hasAttribute('href')) unavailable(link); continue; }
-        if (key === 'windows') {
-          link.textContent = 'Descargar .exe (prueba)';
-          // Honest label: built from Linux, not yet run on a real Windows PC, and unsigned.
-          document.getElementById('win-note').textContent = 'Versión de prueba portátil (no necesita instalación), sin firma y todavía no comprobada en un PC con Windows real. Al no estar firmada, lo normal es que SmartScreen avise: «Más información» y después «Ejecutar de todas formas».';
-        }
-        if (key === 'winzip') link.hidden = false;
+        if (key === 'windows') link.textContent = 'Descargar .exe';
         link.removeAttribute('aria-disabled');
         link.removeAttribute('role');
         link.href = asset.browser_download_url;
@@ -406,7 +405,14 @@
       for (const [group, list] of Object.entries(sizes)) document.querySelector('[data-size="' + group + '"]').textContent = list.join(' · ');
     })
     .catch(() => {
-      status.textContent = 'No se pudo consultar la última versión. Los botones abren la página de descargas de GitHub.';
+      // The static links point straight at the files of STATIC_VERSION, so downloads still work.
+      status.textContent = 'Versión ' + STATIC_VERSION + '. Si hay otra más reciente, está en la página de GitHub.';
+      const fallback = primaryKey && document.querySelector('[data-asset="' + primaryKey + '"]');
+      if (fallback && fallback.href) {
+        primary.href = fallback.href;
+        primary.setAttribute('download', '');
+        primaryLabel.textContent = labels[primaryKey] + ' · ' + STATIC_VERSION;
+      }
     });
 })();
 </script>
