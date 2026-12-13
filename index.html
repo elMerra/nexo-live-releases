@@ -3,418 +3,482 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0a1012">
-<meta name="description" content="Descarga NEXO Live, edición gratuita: estudio de emisión local con tu propio canal, para Mac y Linux.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
-<title>Descargar NEXO Live</title>
+<title>NEXO Live · Estudio de directo gratuito con tu propio canal (Mac, Windows y Linux)</title>
+<meta name="description" content="Descarga NEXO Live, edición gratuita: estudio de emisión por escenas, grabación, tu propio canal con chat y recompensas, y envío a Twitch, YouTube o Kick. Funciona en tu ordenador, sin cobros ni analítica.">
+<link rel="canonical" href="https://elmerra.github.io/nexo-live-releases/">
+<meta name="theme-color" content="#0a1012" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8f4" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="NEXO Live">
+<meta property="og:title" content="NEXO Live · tu estudio de directo y tu propio canal, gratis">
+<meta property="og:description" content="Estudio por escenas, grabación, canal propio con chat y recompensas, y envío a Twitch, YouTube o Kick. En tu ordenador, sin cobros.">
+<meta property="og:url" content="https://elmerra.github.io/nexo-live-releases/">
+<meta property="og:image" content="https://elmerra.github.io/nexo-live-releases/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Estudio de NEXO Live emitiendo la señal de prueba, con la lista de escenas">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<style>
-  :root { color-scheme: dark; --bg:#0a1012; --bg2:#0d1517; --card:#11191b; --card2:#152024; --line:#26373f; --text:#e8eef0; --muted:#a4b2b5; --accent:#c3f86b; --accent2:#7ad7f0; --pink:#ff7ab6; --accent-ink:#11191b; }
-  * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } *, *::before, *::after { animation:none !important; transition:none !important; } }
-  body { margin:0; background:radial-gradient(1200px 600px at 85% -10%, rgba(122,215,240,.12), transparent 60%), radial-gradient(900px 500px at -10% 10%, rgba(195,248,107,.10), transparent 60%), var(--bg); color:var(--text); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  a { color:var(--accent); }
-  a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:8px; }
-  .wrap { max-width:1120px; margin:0 auto; padding:0 22px; }
-  .skip { position:absolute; left:-9999px; } .skip:focus { left:16px; top:12px; background:var(--accent); color:var(--accent-ink); padding:8px 12px; border-radius:8px; z-index:9; }
-  nav { display:flex; align-items:center; justify-content:space-between; padding:22px 0; }
-  .brand { display:flex; align-items:center; gap:10px; color:var(--text); text-decoration:none; font-weight:700; letter-spacing:.2px; }
-  .brand img { width:36px; height:36px; }
-  nav ul { list-style:none; display:flex; gap:22px; margin:0; padding:0; font-size:15px; }
-  nav ul a { color:var(--muted); text-decoration:none; } nav ul a:hover { color:var(--text); }
-  @media (max-width:640px) { nav ul { display:none; } }
-
-  .hero { display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:center; padding:36px 0 64px; }
-  @media (max-width:900px) { .hero { grid-template-columns:1fr; padding-top:12px; } }
-  .eyebrow { display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:var(--accent); background:rgba(195,248,107,.08); border:1px solid rgba(195,248,107,.25); border-radius:999px; padding:4px 12px; }
-  .dot { width:8px; height:8px; border-radius:50%; background:#ff4d6d; box-shadow:0 0 0 4px rgba(255,77,109,.18); }
-  h1 { font-size:clamp(34px,5.6vw,58px); line-height:1.05; margin:18px 0 16px; letter-spacing:-.02em; }
-  h1 .grad { background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
-  .lead { color:var(--muted); font-size:18px; max-width:56ch; margin:0; }
-  .cta { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; align-items:center; }
-  .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; text-decoration:none; font-weight:700; border-radius:12px; padding:13px 20px; background:var(--accent); color:var(--accent-ink); border:1px solid transparent; transition:transform .15s ease, box-shadow .15s ease; }
-  .btn:hover { transform:translateY(-1px); box-shadow:0 8px 24px rgba(195,248,107,.22); }
-  .btn.big { font-size:17px; padding:15px 24px; }
-  .btn.secondary { background:transparent; color:var(--text); border-color:var(--line); }
-  .btn.secondary:hover { box-shadow:none; border-color:#3a5260; }
-  .btn[hidden] { display:none; }
-  .btn[aria-disabled="true"] { background:#1f3038; color:var(--muted); pointer-events:none; box-shadow:none; transform:none; }
-  .btn svg { width:20px; height:20px; flex:none; }
-  .version { margin:14px 0 0; color:var(--muted); font-size:14px; min-height:1.5em; }
-  .hero-art { width:100%; height:auto; filter:drop-shadow(0 30px 60px rgba(0,0,0,.45)); }
-  .float { animation:float 6s ease-in-out infinite; transform-origin:center; }
-  @keyframes float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-6px); } }
-  .blink { animation:blink 1.6s steps(2,start) infinite; }
-  @keyframes blink { to { visibility:hidden; } }
-
-  section { padding:56px 0; }
-  .section-title { font-size:clamp(26px,3.6vw,36px); margin:0 0 8px; letter-spacing:-.01em; }
-  .section-lead { color:var(--muted); margin:0 0 28px; max-width:62ch; }
-
-  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-  @media (max-width:900px) { .grid { grid-template-columns:1fr; } }
-  .card { position:relative; background:linear-gradient(180deg,var(--card2),var(--card)); border:1px solid var(--line); border-radius:18px; padding:22px; display:flex; flex-direction:column; gap:12px; overflow:hidden; }
-  .card.recommended { border-color:var(--accent); box-shadow:0 0 0 1px rgba(195,248,107,.25), 0 18px 40px rgba(195,248,107,.08); }
-  .card .art { height:150px; display:grid; place-items:center; border-radius:12px; background:radial-gradient(240px 120px at 50% 100%, rgba(122,215,240,.14), transparent 70%), #0e171a; border:1px solid #1c2a30; }
-  .card .art svg { height:128px; width:auto; }
-  .card h3 { font-size:21px; margin:6px 0 0; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-  .tag { font-size:12px; font-weight:700; color:var(--accent-ink); background:var(--accent); border-radius:999px; padding:2px 10px; }
-  .card p { margin:0; color:var(--muted); font-size:14.5px; }
-  .size { font-size:13px; color:var(--muted); min-height:1.2em; }
-  .card .btns { display:flex; flex-direction:column; gap:10px; margin-top:auto; }
-
-  .features { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-  @media (max-width:900px) { .features { grid-template-columns:repeat(2,1fr); } }
-  @media (max-width:560px) { .features { grid-template-columns:1fr; } }
-  .feature { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; }
-  .feature svg { width:40px; height:40px; }
-  .feature h3 { margin:12px 0 6px; font-size:17px; }
-  .feature p { margin:0; color:var(--muted); font-size:14.5px; }
-
-  .steps { counter-reset:step; display:grid; grid-template-columns:repeat(3,1fr); gap:16px; list-style:none; padding:0; margin:0; }
-  @media (max-width:900px) { .steps { grid-template-columns:1fr; } }
-  .steps li { counter-increment:step; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px 20px 20px 66px; position:relative; color:var(--muted); font-size:15px; }
-  .steps li::before { content:counter(step); position:absolute; left:18px; top:18px; width:34px; height:34px; border-radius:10px; display:grid; place-items:center; font-weight:800; color:var(--accent-ink); background:var(--accent); }
-  .steps strong { color:var(--text); display:block; margin-bottom:4px; }
-
-  details { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 18px; margin-top:10px; }
-  summary { cursor:pointer; font-weight:600; }
-  details p, details li { color:var(--muted); font-size:15px; }
-  code { background:#1f3038; border-radius:6px; padding:1px 6px; font-size:14px; overflow-wrap:anywhere; }
-  footer { margin-top:24px; padding:26px 0 48px; color:var(--muted); font-size:13px; border-top:1px solid var(--line); }
-  footer p { margin:4px 0; }
-</style>
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#descargas">Ir a las descargas</a>
-<div class="wrap">
-  <nav aria-label="Principal">
-    <a class="brand" href="#"><img src="favicon.svg" alt="" width="36" height="36">NEXO Live</a>
-    <ul>
-      <li><a href="#descargas">Descargas</a></li>
-      <li><a href="#funciones">Qué incluye</a></li>
-      <li><a href="#ayuda">Ayuda</a></li>
-    </ul>
-  </nav>
 
-  <header class="hero">
-    <div>
-      <span class="eyebrow"><span class="dot" aria-hidden="true"></span> Edición gratuita · sin anuncios ni cobros</span>
-      <h1>Tu estudio de directo y <span class="grad">tu propio canal</span>, en tu ordenador.</h1>
-      <p class="lead">Compón escenas con pantalla, cámara y micrófono, emite, graba y personaliza tu canal con chat, puntos y recompensas para tu comunidad. Sin cuentas de terceros.</p>
-      <div class="cta">
-        <a class="btn big" id="primary" href="#descargas">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
-          <span id="primary-label">Descargar NEXO Live</span>
-        </a>
-        <a class="btn secondary" href="#descargas">Otros sistemas</a>
-      </div>
-      <p class="version" id="version" role="status" aria-live="polite">Buscando la última versión…</p>
-    </div>
-
-    <!-- Original illustration: the studio with scenes, a live preview and the channel chat. -->
-    <svg class="hero-art" viewBox="0 0 560 420" role="img" aria-labelledby="hero-art-title">
-      <title id="hero-art-title">Ilustración del estudio de NEXO Live con vista previa en directo, escenas y chat</title>
-      <defs>
-        <linearGradient id="g-screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b3b46"/><stop offset="1" stop-color="#0f2229"/></linearGradient>
-        <linearGradient id="g-glow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c3f86b"/><stop offset="1" stop-color="#7ad7f0"/></linearGradient>
-        <linearGradient id="g-hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d5a46"/><stop offset="1" stop-color="#173126"/></linearGradient>
-      </defs>
-      <rect x="20" y="30" width="520" height="340" rx="22" fill="#101a1d" stroke="#26373f" stroke-width="2"/>
-      <circle cx="48" cy="56" r="6" fill="#ff5f57"/><circle cx="68" cy="56" r="6" fill="#febc2e"/><circle cx="88" cy="56" r="6" fill="#28c840"/>
-      <rect x="120" y="48" width="140" height="16" rx="8" fill="#1c2a30"/>
-      <!-- preview -->
-      <rect x="44" y="82" width="340" height="196" rx="14" fill="url(#g-screen)"/>
-      <circle cx="320" cy="128" r="22" fill="#f6d56b" opacity=".9"/>
-      <path d="M44 250 C110 190 160 214 214 196 C270 178 320 214 384 190 L384 264 Q384 278 370 278 L58 278 Q44 278 44 264 Z" fill="url(#g-hill)"/>
-      <rect x="64" y="100" width="58" height="22" rx="6" fill="#ff4d6d"/>
-      <circle cx="78" cy="111" r="4" fill="#fff" class="blink"/>
-      <text x="88" y="116" font-family="system-ui,sans-serif" font-size="12" font-weight="800" fill="#fff">LIVE</text>
-      <!-- camera bubble -->
-      <g class="float">
-        <rect x="290" y="198" width="80" height="66" rx="12" fill="#0b1316" stroke="url(#g-glow)" stroke-width="2.5"/>
-        <circle cx="330" cy="222" r="12" fill="#ffcf9e"/>
-        <path d="M308 258 C312 238 348 238 352 258 Z" fill="#7ad7f0"/>
-      </g>
-      <!-- scenes -->
-      <g font-family="system-ui,sans-serif" font-size="11" fill="#a4b2b5">
-        <rect x="44" y="292" width="100" height="60" rx="10" fill="#152024" stroke="#c3f86b" stroke-width="2"/>
-        <rect x="54" y="302" width="80" height="30" rx="5" fill="#1b3b46"/>
-        <text x="54" y="346">Partida</text>
-        <rect x="156" y="292" width="100" height="60" rx="10" fill="#152024" stroke="#26373f" stroke-width="2"/>
-        <rect x="166" y="302" width="80" height="30" rx="5" fill="#2a2140"/>
-        <text x="166" y="346">Charla</text>
-        <rect x="268" y="292" width="100" height="60" rx="10" fill="#152024" stroke="#26373f" stroke-width="2"/>
-        <rect x="278" y="302" width="80" height="30" rx="5" fill="#3a2a1d"/>
-        <text x="278" y="346">Pausa</text>
-      </g>
-      <!-- chat -->
-      <rect x="398" y="82" width="122" height="270" rx="14" fill="#152024" stroke="#26373f" stroke-width="2"/>
-      <text x="412" y="104" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#e8eef0">Chat</text>
-      <g class="float" style="animation-delay:-2s">
-        <rect x="410" y="116" width="96" height="30" rx="9" fill="#1f3038"/><rect x="418" y="125" width="44" height="5" rx="2.5" fill="#c3f86b"/><rect x="418" y="134" width="70" height="5" rx="2.5" fill="#5b6f76"/>
-        <rect x="410" y="154" width="96" height="30" rx="9" fill="#1f3038"/><rect x="418" y="163" width="36" height="5" rx="2.5" fill="#ff7ab6"/><rect x="418" y="172" width="60" height="5" rx="2.5" fill="#5b6f76"/>
-        <rect x="410" y="192" width="96" height="30" rx="9" fill="#1f3038"/><rect x="418" y="201" width="50" height="5" rx="2.5" fill="#7ad7f0"/><rect x="418" y="210" width="74" height="5" rx="2.5" fill="#5b6f76"/>
-      </g>
-      <rect x="410" y="300" width="96" height="38" rx="10" fill="#0e171a" stroke="#26373f"/>
-      <path d="M424 319 h40" stroke="#5b6f76" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="490" cy="319" r="10" fill="#c3f86b"/>
-      <!-- sparkles -->
-      <path d="M520 22 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#c3f86b" class="float"/>
-      <path d="M14 330 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#7ad7f0" class="float" style="animation-delay:-3s"/>
-    </svg>
-  </header>
-</div>
-
-<section id="descargas" aria-labelledby="dl-title">
+<header class="topbar">
   <div class="wrap">
-    <h2 class="section-title" id="dl-title">Descargas</h2>
-    <p class="section-lead">Elige tu sistema. La app se actualiza después desde <strong>Configuración → Canal → Actualizaciones</strong>, cuando tú lo pidas.</p>
-    <div class="grid" id="os-grid">
-      <article class="card" data-os="mac" aria-labelledby="mac-title">
-        <div class="art" aria-hidden="true">
-          <!-- Original drawing of a laptop (no trademarks). -->
-          <svg viewBox="0 0 220 140">
-            <rect x="40" y="14" width="140" height="92" rx="9" fill="#1c2a30" stroke="#8fa3a9" stroke-width="3"/>
-            <rect x="50" y="24" width="120" height="72" rx="4" fill="#1b3b46"/>
-            <path d="M50 84 C80 60 104 74 124 64 C144 54 156 66 170 58 L170 96 L50 96 Z" fill="#2d5a46"/>
-            <circle cx="148" cy="42" r="8" fill="#f6d56b"/>
-            <rect x="58" y="31" width="26" height="10" rx="3" fill="#ff4d6d"/>
-            <path d="M18 108 H202 L192 122 Q190 126 184 126 H36 Q30 126 28 122 Z" fill="#c9d3d6"/>
-            <rect x="92" y="108" width="36" height="5" rx="2.5" fill="#97a5a9"/>
-          </svg>
-        </div>
-        <h3 id="mac-title">macOS</h3>
-        <p>Mac con Apple Silicon (M1 o posterior). Instalador <code>.dmg</code>.</p>
-        <div class="btns">
-          <a class="btn" data-asset="mac" href="https://github.com/elMerra/nexo-live-releases/releases/download/v1.3.0/NEXO-Live-1.3.0-arm64-sin-firma.dmg" download>Descargar para Mac</a>
-        </div>
-        <span class="size" data-size="mac"></span>
-      </article>
-
-      <article class="card" data-os="windows" aria-labelledby="win-title">
-        <div class="art" aria-hidden="true">
-          <!-- Original drawing of a desktop monitor with tiled windows (no trademarks). -->
-          <svg viewBox="0 0 220 140">
-            <rect x="30" y="12" width="160" height="100" rx="8" fill="#1c2a30" stroke="#8fa3a9" stroke-width="3"/>
-            <rect x="40" y="22" width="140" height="80" rx="3" fill="#123a5a"/>
-            <rect x="52" y="32" width="54" height="30" rx="3" fill="#3ea6ff"/>
-            <rect x="112" y="32" width="56" height="30" rx="3" fill="#62b8ff"/>
-            <rect x="52" y="66" width="54" height="28" rx="3" fill="#62b8ff"/>
-            <rect x="112" y="66" width="56" height="28" rx="3" fill="#3ea6ff"/>
-            <rect x="98" y="112" width="24" height="14" fill="#8fa3a9"/>
-            <rect x="74" y="124" width="72" height="7" rx="3.5" fill="#c9d3d6"/>
-          </svg>
-        </div>
-        <h3 id="win-title">Windows</h3>
-        <p id="win-note">Windows de 64 bits (x64). <code>.exe</code> portátil (sin instalación) o <code>.zip</code>. Sin firma: SmartScreen avisará la primera vez.</p>
-        <div class="btns">
-          <a class="btn" data-asset="windows" href="https://github.com/elMerra/nexo-live-releases/releases/download/v1.3.0/NEXO-Live-1.3.0-windows-x64-sin-firma.exe" download>Descargar .exe</a>
-          <a class="btn secondary" data-asset="winzip" href="https://github.com/elMerra/nexo-live-releases/releases/download/v1.3.0/NEXO-Live-1.3.0-windows-x64-sin-firma.zip" download>Descargar .zip</a>
-        </div>
-        <span class="size" data-size="windows"></span>
-      </article>
-
-      <article class="card" data-os="linux" aria-labelledby="linux-title">
-        <div class="art" aria-hidden="true">
-          <!-- Original drawing of a friendly penguin. -->
-          <svg viewBox="0 0 220 140">
-            <ellipse cx="110" cy="132" rx="52" ry="6" fill="#000" opacity=".35"/>
-            <ellipse cx="110" cy="84" rx="40" ry="46" fill="#1a1f24"/>
-            <ellipse cx="110" cy="94" rx="27" ry="34" fill="#f4f1ea"/>
-            <circle cx="110" cy="42" r="26" fill="#1a1f24"/>
-            <ellipse cx="100" cy="40" rx="7" ry="9" fill="#fff"/><ellipse cx="120" cy="40" rx="7" ry="9" fill="#fff"/>
-            <circle cx="101" cy="42" r="3.5" fill="#1a1f24"/><circle cx="119" cy="42" r="3.5" fill="#1a1f24"/>
-            <path d="M98 54 Q110 46 122 54 Q110 64 98 54 Z" fill="#f5b52e"/>
-            <path d="M72 88 Q60 104 70 118 Q80 104 78 90 Z" fill="#1a1f24"/>
-            <path d="M148 88 Q160 104 150 118 Q140 104 142 90 Z" fill="#1a1f24"/>
-            <path d="M84 124 Q92 114 104 126 Z" fill="#f5b52e"/><path d="M116 126 Q128 114 136 124 Z" fill="#f5b52e"/>
-          </svg>
-        </div>
-        <h3 id="linux-title">Linux</h3>
-        <p>x86_64. <code>AppImage</code> (se actualiza desde la app) o paquete <code>.deb</code> para Debian y Ubuntu (actualización manual).</p>
-        <div class="btns">
-          <a class="btn" data-asset="appimage" href="https://github.com/elMerra/nexo-live-releases/releases/download/v1.3.0/NEXO-Live-1.3.0-linux-x86_64.AppImage" download>Descargar AppImage</a>
-          <a class="btn secondary" data-asset="deb" href="https://github.com/elMerra/nexo-live-releases/releases/download/v1.3.0/NEXO-Live-1.3.0-linux-amd64.deb" download>Descargar .deb</a>
-        </div>
-        <span class="size" data-size="linux"></span>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="funciones" aria-labelledby="feat-title">
-  <div class="wrap">
-    <h2 class="section-title" id="feat-title">Qué incluye</h2>
-    <p class="section-lead">Todo funciona en tu ordenador. Las funciones que aún no están publicadas no aparecen aquí.</p>
-    <div class="features">
-      <article class="feature">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="7" width="34" height="22" rx="5" fill="#1b3b46" stroke="#7ad7f0" stroke-width="2"/><circle cx="29" cy="14" r="4" fill="#f6d56b"/><rect x="8" y="12" width="10" height="5" rx="2" fill="#ff4d6d"/><path d="M14 33h12" stroke="#7ad7f0" stroke-width="2.5" stroke-linecap="round"/></svg>
-        <h3>Estudio de emisión</h3>
-        <p>Pantalla, cámara y micrófono con permisos del sistema, escenas, mezcla de audio con niveles y señal de prueba.</p>
-      </article>
-      <article class="feature">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="#2a1520" stroke="#ff4d6d" stroke-width="2"/><circle cx="20" cy="20" r="7" fill="#ff4d6d"/></svg>
-        <h3>Grabación en disco</h3>
-        <p>Graba el directo en tu equipo, con control de espacio y conservación de lo grabado si algo falla.</p>
-      </article>
-      <article class="feature">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="6" width="32" height="28" rx="6" fill="#152024" stroke="#c3f86b" stroke-width="2"/><rect x="9" y="11" width="22" height="12" rx="3" fill="#1b3b46"/><path d="M9 28h14" stroke="#c3f86b" stroke-width="2.5" stroke-linecap="round"/></svg>
-        <h3>Tu canal personalizable</h3>
-        <p>Dirección propia, colores, plantillas y reproducción del directo con reconexión automática.</p>
-      </article>
-      <article class="feature">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 9h22a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H16l-7 6v-6H6a4 4 0 0 1-4-4V13a4 4 0 0 1 4-4z" fill="#2a1f3a" stroke="#ff7ab6" stroke-width="2"/><circle cx="12" cy="18" r="2" fill="#ff7ab6"/><circle cx="18" cy="18" r="2" fill="#ff7ab6"/><circle cx="24" cy="18" r="2" fill="#ff7ab6"/></svg>
-        <h3>Comunidad</h3>
-        <p>Chat, seguidores, puntos y recompensas gratuitas, con moderadores, bloqueos y avisos.</p>
-      </article>
-      <article class="feature">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M33 20a13 13 0 1 1-4-9.4" fill="none" stroke="#7ad7f0" stroke-width="3" stroke-linecap="round"/><path d="M33 6v8h-8" fill="none" stroke="#7ad7f0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <h3>Actualizaciones desde la app</h3>
-        <p>Busca, descarga y comprueba cada versión antes de instalarla. Nunca durante un directo o una grabación.</p>
-      </article>
-      <article class="feature">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4l13 5v10c0 8-6 14-13 17C13 33 7 27 7 19V9z" fill="#173126" stroke="#c3f86b" stroke-width="2"/><path d="M14 20l4 4 8-9" fill="none" stroke="#c3f86b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <h3>Privacidad</h3>
-        <p>Sin analítica ni telemetría. Tus datos, grabaciones y ajustes se quedan en tu ordenador.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="ayuda" aria-labelledby="help-title">
-  <div class="wrap">
-    <h2 class="section-title" id="help-title">Empieza en tres pasos</h2>
-    <ol class="steps">
-      <li><strong>Descarga</strong>Elige el instalador de tu sistema en esta página.</li>
-      <li><strong>Instala y abre</strong>La primera vez, el sistema puede pedirte confirmación (ver abajo).</li>
-      <li><strong>Crea tu canal</strong>Ponle nombre, elige tus fuentes y pulsa Emitir.</li>
-    </ol>
-
-    <details>
-      <summary>macOS: «no se puede verificar el desarrollador»</summary>
-      <p>Esta edición no tiene firma de Apple (Developer ID) ni notarización. La primera vez: abre el <code>.dmg</code>, arrastra NEXO Live a Aplicaciones, intenta abrirla y después ve a <strong>Ajustes del Sistema → Privacidad y seguridad</strong> y pulsa <strong>Abrir igualmente</strong>. Solo hace falta una vez.</p>
-    </details>
-    <details>
-      <summary>Windows: abrir NEXO Live</summary>
-      <p>Construida desde Linux; se ha comprobado que arranca en un PC con Windows y el resto de funciones (captura, grabación, emisión) aún se está probando allí. El <code>.exe</code> es portátil: se abre sin instalar nada (este formato suele descomprimirse en cada apertura, así que puede tardar unos segundos). El <code>.zip</code> contiene la misma app: descomprímelo y abre <code>NEXO Live.exe</code>. Al no estar firmado, lo normal es que SmartScreen avise: pulsa «Más información» y luego «Ejecutar de todas formas». En Windows las actualizaciones son manuales: descarga la versión nueva desde esta página.</p>
-    </details>
-    <details>
-      <summary>Linux: abrir el AppImage o instalar el .deb</summary>
-      <p>AppImage: dale permiso de ejecución (<code>chmod +x NEXO-Live-*.AppImage</code>) y ábrelo. En Ubuntu 24.04 se recomienda el <code>.deb</code>: <code>sudo apt install ./NEXO-Live-*-linux-amd64.deb</code>.</p>
-    </details>
-    <details>
-      <summary>Comprobar que la descarga está intacta</summary>
-      <p>Cada versión publica <code>SHA256SUMS-&lt;versión&gt;.txt</code> junto a los instaladores. Desde la carpeta de la descarga:</p>
+    <a class="brand" href="#inicio"><img src="favicon.svg" alt="" width="32" height="32">NEXO Live <small>gratis</small></a>
+    <nav class="topnav" aria-label="Principal">
       <ul>
-        <li>macOS: <code>shasum -a 256 -c --ignore-missing SHA256SUMS-*.txt</code></li>
-        <li>Linux: <code>sha256sum -c --ignore-missing SHA256SUMS-*.txt</code></li>
-        <li>Windows (PowerShell): <code>(Get-FileHash .\NEXO-Live-*-windows-x64-sin-firma.exe).Hash.ToLower()</code> y compara el valor con la línea del archivo en <code>SHA256SUMS-*.txt</code></li>
+        <li><a href="#funciones">Funciones</a></li>
+        <li><a href="#como-funciona">Cómo funciona</a></li>
+        <li><a href="#privacidad">Privacidad</a></li>
+        <li><a href="#rendimiento">Rendimiento</a></li>
+        <li><a href="#novedades">Novedades</a></li>
+        <li><a href="#preguntas">Preguntas</a></li>
       </ul>
-      <p><a href="https://github.com/elMerra/nexo-live-releases/releases/latest">Ver todos los archivos de la versión</a></p>
-    </details>
+    </nav>
+    <a class="btn" href="#descargas">Descargar</a>
   </div>
-</section>
+</header>
 
-<div class="wrap">
-  <footer>
-    <p>NEXO Live · edición gratuita, sin cobros. Esta página no usa cookies ni analítica. Está alojada en GitHub Pages y consulta la API pública de GitHub para mostrar la última versión, así que GitHub recibe la dirección IP de quien la visita, como en cualquier web.</p>
-    <p><a href="https://github.com/elMerra/nexo-live-releases/releases">Versiones anteriores</a></p>
-  </footer>
-</div>
-<script>
-(() => {
-  'use strict';
-  const REPO = 'elMerra/nexo-live-releases';
-  // Version of the direct links written in the HTML (update them with each release); the script
-  // replaces them with the latest release when the GitHub API answers.
-  const STATIC_VERSION = '1.3.0';
-  const status = document.getElementById('version');
-  const primary = document.getElementById('primary');
-  const primaryLabel = document.getElementById('primary-label');
+<main id="inicio">
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span>Edición gratuita · versión <span data-version>1.4.0</span></span>
+        <h1>Tu estudio de directo y <span class="hl">tu propio canal</span>, en tu ordenador.</h1>
+        <p class="lead">Compón escenas con pantalla, cámara y micrófono, graba, emite a tu canal con chat, puntos y recompensas, y envía el mismo directo a Twitch, YouTube o Kick. Sin cobros, sin anuncios y sin cuentas de terceros.</p>
+        <div class="cta">
+          <a class="btn big" id="primary" href="#descargas">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+            <span id="primary-label">Ver las descargas</span>
+          </a>
+          <a class="btn big ghost" href="#descargas">Todos los sistemas</a>
+        </div>
+        <p class="version" id="version" role="status" aria-live="polite">Buscando la última versión…</p>
+        <p class="version" id="mobile-note" hidden>NEXO Live es una app para ordenador: abre esta página en tu Mac o PC para descargarla.</p>
+        <ul class="chips" aria-label="Lo esencial">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>Gratis, sin cobros ni premium</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>Tus datos se quedan en tu equipo</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>Sin analítica ni telemetría</li>
+        </ul>
+      </div>
 
-  // Recommend the visitor's system: move its card first and mark it.
-  const ua = navigator.userAgent || '';
-  const os = /Mac/i.test(ua) && !/iPhone|iPad/i.test(ua) ? 'mac' : /Windows/i.test(ua) ? 'windows' : /Linux|X11/i.test(ua) && !/Android/i.test(ua) ? 'linux' : '';
-  const card = os && document.querySelector('[data-os="' + os + '"]');
-  if (card) {
-    card.classList.add('recommended');
-    const tag = document.createElement('span');
-    tag.className = 'tag';
-    tag.textContent = 'Tu sistema';
-    card.querySelector('h3').appendChild(tag);
-    card.parentNode.prepend(card);
-  }
+      <figure class="shot">
+        <div class="frame">
+          <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>NEXO Live · Estudio en directo</span></div>
+          <img src="img/estudio.webp" width="1600" height="970" fetchpriority="high" decoding="async" alt="Estudio de NEXO Live emitiendo: lista de escenas (Juego más cámara, Solo cámara, Pausa y Señal de prueba, marcada en directo), fuentes de la escena y la vista previa con la señal de prueba generada en el equipo.">
+        </div>
+        <figcaption>Captura real de NEXO Live 1.3.0 (Linux), con un canal de prueba ficticio emitiendo la señal de prueba integrada.</figcaption>
+      </figure>
+    </div>
+  </div>
 
-  const patterns = {
-    mac: /^NEXO-Live-\d+\.\d+\.\d+-arm64(?:-sin-firma)?\.dmg$/,
-    windows: /^NEXO-Live-\d+\.\d+\.\d+-windows-x64(?:-sin-firma)?\.exe$/,
-    winzip: /^NEXO-Live-\d+\.\d+\.\d+-windows-x64(?:-sin-firma)?\.zip$/,
-    appimage: /^NEXO-Live-\d+\.\d+\.\d+-linux-x86_64\.AppImage$/,
-    deb: /^NEXO-Live-\d+\.\d+\.\d+-linux-amd64\.deb$/
-  };
-  const labels = { mac: 'Descargar para Mac', windows: 'Descargar para Windows', appimage: 'Descargar para Linux (AppImage)' };
-  const primaryKey = os === 'linux' ? 'appimage' : os;
-  // Compare the normalised URL, not the raw text: only this repo's release downloads, ending in the asset name.
-  function isOwnDownload(value, name) {
-    try {
-      const u = new URL(value);
-      return u.origin === 'https://github.com' && u.pathname.startsWith('/' + REPO + '/releases/download/') && u.pathname.endsWith('/' + name) && !u.search && !u.hash;
-    } catch { return false; }
-  }
-  const mb = bytes => (bytes / 1e6).toLocaleString('es-ES', { maximumFractionDigits: 0 }) + ' MB';
-  const pick = (assets, re) => assets
-    .filter(a => re.test(a.name) && isOwnDownload(a.browser_download_url, a.name))
-    .sort((a, b) => Number(a.name.includes('-sin-firma')) - Number(b.name.includes('-sin-firma')))[0]; // signed build first
+  <div class="os-strip">
+    <div class="wrap">
+      <ul aria-label="Sistemas con descarga">
+        <li>
+          <svg viewBox="0 0 60 40" aria-hidden="true"><rect x="11" y="3" width="38" height="25" rx="3" fill="#1c2a30" stroke="#8fa3a9" stroke-width="2"/><rect x="15" y="7" width="30" height="17" rx="1.5" fill="#1b3b46"/><path d="M4 30h52l-3 5a3 3 0 0 1-2.6 1.5H9.6A3 3 0 0 1 7 35z" fill="#c9d3d6"/></svg>
+          macOS · Apple Silicon
+        </li>
+        <li>
+          <svg viewBox="0 0 60 40" aria-hidden="true"><rect x="8" y="2" width="44" height="28" rx="3" fill="#1c2a30" stroke="#8fa3a9" stroke-width="2"/><rect x="13" y="7" width="16" height="9" rx="1" fill="#3ea6ff"/><rect x="31" y="7" width="16" height="9" rx="1" fill="#62b8ff"/><rect x="13" y="18" width="16" height="8" rx="1" fill="#62b8ff"/><rect x="31" y="18" width="16" height="8" rx="1" fill="#3ea6ff"/><rect x="26" y="30" width="8" height="5" fill="#8fa3a9"/><rect x="19" y="35" width="22" height="3" rx="1.5" fill="#c9d3d6"/></svg>
+          Windows · x64 (en prueba)
+        </li>
+        <li>
+          <svg viewBox="0 0 60 40" aria-hidden="true"><ellipse cx="30" cy="25" rx="11" ry="13" fill="#1a1f24"/><ellipse cx="30" cy="28" rx="7" ry="9" fill="#f4f1ea"/><circle cx="30" cy="11" r="8" fill="#1a1f24"/><circle cx="27" cy="10" r="2" fill="#fff"/><circle cx="33" cy="10" r="2" fill="#fff"/><path d="M26.5 14q3.5-2.5 7 0-3.5 3-7 0z" fill="#f5b52e"/><path d="M22 37q3-3 7 1zM31 38q4-4 7-1z" fill="#f5b52e"/></svg>
+          Linux · x86_64
+        </li>
+      </ul>
+    </div>
+  </div>
 
-  function unavailable(link) {
-    link.removeAttribute('href');
-    link.setAttribute('aria-disabled', 'true');
-    link.setAttribute('role', 'link');
-    link.textContent = link.textContent.replace(/^Descargar/, 'Aún no disponible:').replace('para ', '');
-  }
+  <section id="funciones" aria-labelledby="feat-title">
+    <div class="wrap">
+      <div class="center">
+        <span class="kicker">Qué incluye</span>
+        <h2 class="section-title" id="feat-title">Todo lo necesario para emitir, en una sola app</h2>
+        <p class="section-lead">Funciones publicadas en la versión actual. Lo que todavía no se ha probado en condiciones reales lo indicamos en cada caso.</p>
+      </div>
+      <div class="features">
+        <article class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M9 8h4M9 11h7"/></svg></div>
+          <h3>Estudio por escenas</h3>
+          <p>Escenas con fuentes por capas: pantalla, cámara, imagen, texto, color, vídeo local y señal de prueba. Arrastre, tiradores, transiciones y modo estudio con vista previa y programa.</p>
+        </article>
+        <article class="feature">
+          <div class="icon sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v16M12 4v16M18 4v16"/><rect x="4" y="13" width="4" height="3" rx="1"/><rect x="10" y="7" width="4" height="3" rx="1"/><rect x="16" y="11" width="4" height="3" rx="1"/></svg></div>
+          <h3>Mezclador de audio</h3>
+          <p>Micrófono, audio de pantalla y de cámara con volumen en dB, medidores, silencio, escucha y filtros como supresión de ruido.</p>
+        </article>
+        <article class="feature">
+          <div class="icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg></div>
+          <h3>Grabación en disco</h3>
+          <p>Graba en la biblioteca de tu equipo con escritura incremental. Si algo se interrumpe, se conserva la parte escrita.</p>
+        </article>
+        <article class="feature">
+          <div class="icon pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-5 4v-4H6a2 2 0 0 1-2-2z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg></div>
+          <h3>Tu canal y tu comunidad</h3>
+          <p>Dirección, colores y plantilla propios. Chat en directo, seguidores, puntos y recompensas gratuitas, con moderación.</p>
+        </article>
+        <article class="feature">
+          <div class="icon sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+          <h3>Mi plataforma</h3>
+          <p>Abre tu canal a otras personas desde tu propio ordenador: en tu red local o por Internet. Apagada por defecto.</p>
+        </article>
+        <article class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></div>
+          <h3>Destinos de emisión</h3>
+          <p>Envía el mismo directo a Twitch, YouTube, Kick o cualquier servidor RTMP a la vez que a tu canal. RTMPS por defecto.</p>
+        </article>
+        <article class="feature">
+          <div class="icon sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3>Actualizaciones verificadas</h3>
+          <p>La app busca, descarga y comprueba cada versión, y nunca se instala durante un directo o una grabación. Probado en Mac; en el AppImage de Linux, aún sin probar en un equipo real.</p>
+        </article>
+        <article class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.4 3 7.8 7 9 4-1.2 7-4.6 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3>Edición gratuita de verdad</h3>
+          <p>Sin cobros, sin premium y sin donaciones. Ninguna función queda bloqueada tras un pago.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-  fetch('https://api.github.com/repos/' + REPO + '/releases/latest', { headers: { Accept: 'application/vnd.github+json' }, credentials: 'omit', referrerPolicy: 'no-referrer' })
-    .then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
-    .then(release => {
-      const assets = Array.isArray(release.assets) ? release.assets : [];
-      const version = String(release.tag_name || '').replace(/^v/, '');
-      const date = release.published_at ? new Date(release.published_at).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
-      status.textContent = /^\d+\.\d+\.\d+$/.test(version) ? 'Última versión: ' + version + (date ? ' · ' + date : '') : 'Última versión disponible en GitHub.';
-      const sizes = { mac: [], windows: [], linux: [] };
-      for (const [key, re] of Object.entries(patterns)) {
-        const link = document.querySelector('[data-asset="' + key + '"]');
-        const asset = pick(assets, re);
-        if (!asset) { if (link.hasAttribute('href')) unavailable(link); continue; }
-        if (key === 'windows') link.textContent = 'Descargar .exe';
-        link.removeAttribute('aria-disabled');
-        link.removeAttribute('role');
-        link.href = asset.browser_download_url;
-        link.setAttribute('download', '');
-        const group = key === 'appimage' || key === 'deb' ? 'linux' : key === 'winzip' ? 'windows' : key;
-        sizes[group].push((key === 'deb' ? '.deb ' : key === 'appimage' ? 'AppImage ' : key === 'winzip' ? 'ZIP ' : '') + mb(asset.size));
-        // The hero button downloads directly for the visitor's system when that build exists.
-        if (key === primaryKey) {
-          primary.href = asset.browser_download_url;
-          primary.setAttribute('download', '');
-          primaryLabel.textContent = labels[key] + ' · ' + version;
-        }
-      }
-      for (const [group, list] of Object.entries(sizes)) document.querySelector('[data-size="' + group + '"]').textContent = list.join(' · ');
-    })
-    .catch(() => {
-      // The static links point straight at the files of STATIC_VERSION, so downloads still work.
-      status.textContent = 'Versión ' + STATIC_VERSION + '. Si hay otra más reciente, está en la página de GitHub.';
-      const fallback = primaryKey && document.querySelector('[data-asset="' + primaryKey + '"]');
-      if (fallback && fallback.href) {
-        primary.href = fallback.href;
-        primary.setAttribute('download', '');
-        primaryLabel.textContent = labels[primaryKey] + ' · ' + STATIC_VERSION;
-      }
-    });
-})();
-</script>
+  <section class="alt" aria-labelledby="show-title">
+    <div class="wrap">
+      <h2 class="sr-only" id="show-title">La app por dentro</h2>
+      <div class="showcase">
+        <figure class="media">
+          <div class="frame">
+            <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>Canal público</span></div>
+            <img src="img/canal.webp" width="1600" height="970" loading="lazy" decoding="async" alt="Canal público Estudio de Prueba en directo con la señal de prueba en el reproductor y el chat de la comunidad con tres mensajes de una espectadora de prueba.">
+          </div>
+        </figure>
+        <div>
+          <span class="kicker">Tu canal</span>
+          <h3>Un hogar para tu comunidad, con tu nombre</h3>
+          <p>Cada creador tiene su página: el directo con baja latencia, el chat, el botón de seguir y recompensas que se canjean con puntos ganados viendo el directo.</p>
+          <ul class="ticks">
+            <li>Reproducción con reconexión automática</li>
+            <li>Chat con moderadores, bloqueos y avisos</li>
+            <li>Puntos y recompensas gratuitas para tus fans</li>
+            <li>Colores, plantilla y textos a tu gusto</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="showcase flip">
+        <figure class="media">
+          <div class="frame">
+            <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>Configuración · Mi plataforma</span></div>
+            <img src="img/mi-plataforma.webp" width="1280" height="1124" loading="lazy" decoding="async" alt="Pantalla Mi plataforma con cuatro opciones para decidir quién puede ver el canal: Cerrada, Mi red de casa, Internet con puerto del router e Internet con túnel de Cloudflare.">
+          </div>
+        </figure>
+        <div>
+          <span class="kicker">Mi plataforma</span>
+          <h3>Tu canal, servido desde tu ordenador</h3>
+          <p>Decide quién puede ver tu canal: solo tú, tu red de casa (con dirección y código QR), Internet abriendo un puerto en tu router o un túnel gratuito de Cloudflare si instalas <code>cloudflared</code>.</p>
+          <ul class="ticks">
+            <li>Apagada por defecto y cerrada al salir de la app</li>
+            <li>Solo se publican las páginas de espectador</li>
+            <li>El estudio, tu cuenta y la configuración nunca salen de tu equipo</li>
+          </ul>
+          <p class="note">Todavía no se ha probado con un router real, un túnel real ni espectadores desde otra red.</p>
+        </div>
+      </div>
+
+      <div class="showcase">
+        <figure class="media">
+          <div class="frame">
+            <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>Estudio · Destinos de emisión</span></div>
+            <img src="img/destinos.webp" width="800" height="493" loading="lazy" decoding="async" alt="Formulario Nuevo destino con la plataforma Twitch, nombre opcional y el servidor de ingesta automático por RTMPS cifrado.">
+          </div>
+        </figure>
+        <div>
+          <span class="kicker">Destinos de emisión</span>
+          <h3>Un directo, varias plataformas</h3>
+          <p>Añade Twitch, YouTube, Kick o cualquier servidor RTMP/RTMPS y emite a todos a la vez que a tu canal. Cada envío sale de un proceso aislado que se reinicia solo.</p>
+          <ul class="ticks">
+            <li>RTMPS (cifrado) por defecto</li>
+            <li>Claves guardadas con el llavero del sistema y nunca mostradas de nuevo</li>
+            <li>FFmpeg incluido en Windows y Linux; en Mac, <code>brew install ffmpeg</code></li>
+          </ul>
+          <p class="note">Aún no se ha probado contra Twitch, YouTube ni Kick reales. Cada destino consume subida de tu conexión.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-funciona" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="center">
+        <span class="kicker">Cómo funciona</span>
+        <h2 class="section-title" id="how-title">De cero a tu primer directo en tres pasos</h2>
+        <p class="section-lead">No hace falta crear cuentas en otros servicios ni montar un servidor.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>Descarga e instala</h3><p>Elige el archivo de tu sistema. La primera vez, macOS o Windows pedirán una confirmación porque la app aún no tiene firma comercial (lo explicamos abajo).</p></li>
+        <li><h3>Crea tu canal</h3><p>Ponle nombre, dirección y estilo. La cuenta es local: se guarda en tu ordenador, sin tarjeta y sin cuotas.</p></li>
+        <li><h3>Prepara tus escenas y emite</h3><p>Añade pantalla, cámara y micrófono (el sistema te pedirá permiso), elige la escena y pulsa «Emitir en mi equipo». También puedes grabar.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="privacidad" class="alt" aria-labelledby="priv-title">
+    <div class="wrap privacy">
+      <div>
+        <span class="kicker">Privacidad y control</span>
+        <h2 class="section-title" id="priv-title">Local primero. Tus datos, en tu ordenador.</h2>
+        <p class="section-lead">NEXO Live no depende de una nube propia: el estudio, los datos del canal y las grabaciones viven en tu equipo. Tú decides qué se comparte y cuándo.</p>
+      </div>
+      <div class="privacy-list">
+        <div><h3>Sin analítica ni telemetría</h3><p>La app no envía estadísticas de uso. Esta página tampoco usa cookies ni rastreadores.</p></div>
+        <div><h3>Permisos del sistema</h3><p>Cámara, micrófono y pantalla se activan solo cuando eliges una fuente y el sistema te pide permiso.</p></div>
+        <div><h3>Claves protegidas</h3><p>Las claves de emisión se guardan con el llavero del sistema cuando existe y no aparecen en registros ni diagnósticos.</p></div>
+        <div><h3>Nada abierto por defecto</h3><p>Mi plataforma empieza cerrada: nadie fuera de tu equipo ve tu canal hasta que tú lo abres.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rendimiento" aria-labelledby="perf-title">
+    <div class="wrap">
+      <span class="kicker">Rendimiento medido</span>
+      <h2 class="section-title" id="perf-title">Ligera en reposo, rápida al abrir</h2>
+      <p class="section-lead">Cifras de la versión 1.3.0 medidas el 13 de diciembre de 2026 con perfiles temporales. Son mediciones de referencia, no requisitos mínimos.</p>
+      <dl class="stats">
+        <div class="stat"><dt>de memoria en reposo</dt><dd>585<small>MB</small></dd><dd class="src">Mac M2 Pro, 16 GB · 44 MB menos que la 1.2.2</dd></div>
+        <div class="stat"><dt>hasta estar lista al abrir</dt><dd>0,67<small>s</small></dd><dd class="src">Mac M2 Pro · mediana de 5 arranques; el primero, 2,60 s</dd></div>
+        <div class="stat"><dt>de CPU en reposo</dt><dd>0,57<small>%</small></dd><dd class="src">Mac M2 Pro · 30 s con la pantalla de inicio</dd></div>
+        <div class="stat"><dt>emitiendo a 1080p30</dt><dd>30<small>FPS</small></dd><dd class="src">Estudio con 6 capas, 9,3 ms por fotograma · Chromium sin GPU en un contenedor Linux</dd></div>
+      </dl>
+      <p class="method">Memoria: suma de la memoria residente de todos los procesos de la app, que cuenta varias veces las páginas compartidas y por eso sobrestima el uso real. Arranque: desde que se abre la app hasta que termina su autocomprobación. Todavía no hay mediciones en Windows.</p>
+    </div>
+  </section>
+
+  <section id="descargas" class="alt downloads" aria-labelledby="dl-title">
+    <div class="wrap">
+      <div class="center">
+        <span class="kicker">Descargas</span>
+        <h2 class="section-title" id="dl-title">Descarga NEXO Live</h2>
+        <p class="section-lead">Edición gratuita. Elige tu sistema: cada botón descarga el archivo directamente desde GitHub.</p>
+      </div>
+      <div class="grid" id="os-grid">
+        <article class="card" data-os="mac" aria-labelledby="mac-title">
+          <div class="art" aria-hidden="true">
+            <!-- Dibujo original de un portátil (sin marcas registradas). -->
+            <svg viewBox="0 0 220 140">
+              <rect x="40" y="14" width="140" height="92" rx="9" fill="#1c2a30" stroke="#8fa3a9" stroke-width="3"/>
+              <rect x="50" y="24" width="120" height="72" rx="4" fill="#1b3b46"/>
+              <path d="M50 84 C80 60 104 74 124 64 C144 54 156 66 170 58 L170 96 L50 96 Z" fill="#2d5a46"/>
+              <circle cx="148" cy="42" r="8" fill="#f6d56b"/>
+              <rect x="58" y="31" width="26" height="10" rx="3" fill="#ff4d6d"/>
+              <path d="M18 108 H202 L192 122 Q190 126 184 126 H36 Q30 126 28 122 Z" fill="#c9d3d6"/>
+              <rect x="92" y="108" width="36" height="5" rx="2.5" fill="#97a5a9"/>
+            </svg>
+          </div>
+          <h3 id="mac-title">macOS</h3>
+          <ul class="badges" aria-label="Estado en macOS">
+            <li class="ok">Se actualiza desde la app</li>
+            <li>Firma ad hoc, sin notarizar</li>
+          </ul>
+          <p>Instalador <code>.dmg</code> para Mac con Apple Silicon, la plataforma más probada hasta ahora.</p>
+          <dl class="req">
+            <div><dt>Procesador</dt><dd>Apple Silicon (M1 o posterior)</dd></div>
+            <div><dt>Sistema</dt><dd>macOS Ventura o posterior</dd></div>
+            <div><dt>Destinos</dt><dd>Requieren FFmpeg (<code>brew install ffmpeg</code>)</dd></div>
+          </dl>
+          <div class="btns">
+            <a class="btn" data-asset="mac" href="https://github.com/elMerra/nexo-live-releases/releases/download/v1.4.0/NEXO-Live-1.4.0-arm64-sin-firma.dmg" download>Descargar para Mac</a>
+          </div>
+          <span class="size" data-size="mac">Tamaño: .dmg 136 MB</span>
+        </article>
+
+        <article class="card" data-os="windows" aria-labelledby="win-title">
+          <div class="art" aria-hidden="true">
+            <!-- Dibujo original de un monitor con ventanas en mosaico (sin marcas registradas). -->
+            <svg viewBox="0 0 220 140">
+              <rect x="30" y="12" width="160" height="100" rx="8" fill="#1c2a30" stroke="#8fa3a9" stroke-width="3"/>
+              <rect x="40" y="22" width="140" height="80" rx="3" fill="#123a5a"/>
+              <rect x="52" y="32" width="54" height="30" rx="3" fill="#3ea6ff"/>
+              <rect x="112" y="32" width="56" height="30" rx="3" fill="#62b8ff"/>
+              <rect x="52" y="66" width="54" height="28" rx="3" fill="#62b8ff"/>
+              <rect x="112" y="66" width="56" height="28" rx="3" fill="#3ea6ff"/>
+              <rect x="98" y="112" width="24" height="14" fill="#8fa3a9"/>
+              <rect x="74" y="124" width="72" height="7" rx="3.5" fill="#c9d3d6"/>
+            </svg>
+          </div>
+          <h3 id="win-title">Windows</h3>
+          <ul class="badges" aria-label="Estado en Windows">
+            <li class="warn">En prueba</li>
+            <li>Sin firma</li>
+            <li>Actualización manual</li>
+          </ul>
+          <p id="win-note">Se ha comprobado que arranca en un PC con Windows; la captura, la grabación y la emisión allí aún se están probando. <code>.exe</code> portátil (sin instalación) o <code>.zip</code>.</p>
+          <dl class="req">
+            <div><dt>Sistema</dt><dd>Windows de 64 bits (x64)</dd></div>
+            <div><dt>Primera vez</dt><dd>SmartScreen avisará: «Más información» → «Ejecutar de todas formas»</dd></div>
+          </dl>
+          <div class="btns">
+            <a class="btn" data-asset="windows" href="https://github.com/elMerra/nexo-live-releases/releases/download/v1.4.0/NEXO-Live-1.4.0-windows-x64-sin-firma.exe" download>Descargar .exe</a>
+            <a class="btn ghost" data-asset="winzip" href="https://github.com/elMerra/nexo-live-releases/releases/download/v1.4.0/NEXO-Live-1.4.0-windows-x64-sin-firma.zip" download>Descargar .zip</a>
+          </div>
+          <span class="size" data-size="windows">Tamaño: .exe 169 MB · .zip 228 MB</span>
+        </article>
+
+        <article class="card" data-os="linux" aria-labelledby="linux-title">
+          <div class="art" aria-hidden="true">
+            <!-- Dibujo original de un pingüino (sin marcas registradas). -->
+            <svg viewBox="0 0 220 140">
+              <ellipse cx="110" cy="132" rx="52" ry="6" fill="#000" opacity=".35"/>
+              <ellipse cx="110" cy="84" rx="40" ry="46" fill="#1a1f24"/>
+              <ellipse cx="110" cy="94" rx="27" ry="34" fill="#f4f1ea"/>
+              <circle cx="110" cy="42" r="26" fill="#1a1f24"/>
+              <ellipse cx="100" cy="40" rx="7" ry="9" fill="#fff"/><ellipse cx="120" cy="40" rx="7" ry="9" fill="#fff"/>
+              <circle cx="101" cy="42" r="3.5" fill="#1a1f24"/><circle cx="119" cy="42" r="3.5" fill="#1a1f24"/>
+              <path d="M98 54 Q110 46 122 54 Q110 64 98 54 Z" fill="#f5b52e"/>
+              <path d="M72 88 Q60 104 70 118 Q80 104 78 90 Z" fill="#1a1f24"/>
+              <path d="M148 88 Q160 104 150 118 Q140 104 142 90 Z" fill="#1a1f24"/>
+              <path d="M84 124 Q92 114 104 126 Z" fill="#f5b52e"/><path d="M116 126 Q128 114 136 124 Z" fill="#f5b52e"/>
+            </svg>
+          </div>
+          <h3 id="linux-title">Linux</h3>
+          <ul class="badges" aria-label="Estado en Linux">
+            <li>AppImage: actualización desde la app (aún sin probar en un equipo real)</li>
+            <li>.deb: actualización manual</li>
+          </ul>
+          <p><code>AppImage</code> para cualquier distribución o paquete <code>.deb</code> para Debian y Ubuntu. FFmpeg incluido.</p>
+          <dl class="req">
+            <div><dt>Procesador</dt><dd>x86_64 (64 bits)</dd></div>
+            <div><dt>Formato</dt><dd>AppImage con <code>chmod +x</code>; .deb con <code>apt install</code></dd></div>
+          </dl>
+          <div class="btns">
+            <a class="btn" data-asset="appimage" href="https://github.com/elMerra/nexo-live-releases/releases/download/v1.4.0/NEXO-Live-1.4.0-linux-x86_64.AppImage" download>Descargar AppImage</a>
+            <a class="btn ghost" data-asset="deb" href="https://github.com/elMerra/nexo-live-releases/releases/download/v1.4.0/NEXO-Live-1.4.0-linux-amd64.deb" download>Descargar .deb</a>
+          </div>
+          <span class="size" data-size="linux">Tamaño: AppImage 188 MB · .deb 163 MB</span>
+        </article>
+      </div>
+      <p class="dl-foot">
+        <a data-asset="sums" href="https://github.com/elMerra/nexo-live-releases/releases/download/v1.4.0/SHA256SUMS-1.4.0.txt">Sumas SHA-256 de la versión</a>
+        <a href="#verificar">Cómo verificar la descarga</a>
+        <a href="https://github.com/elMerra/nexo-live-releases/releases">Versiones anteriores</a>
+      </p>
+    </div>
+  </section>
+
+  <section id="novedades" aria-labelledby="news-title">
+    <div class="wrap">
+      <span class="kicker">Novedades</span>
+      <h2 class="section-title" id="news-title">Qué trae la versión 1.4.0</h2>
+      <p class="section-lead">Más control al montar tus escenas, y los vídeos de tus escenas ya pueden sonar.</p>
+      <div class="news">
+        <article><h3>Deshacer y rehacer</h3><p>Ctrl+Z y Ctrl+Mayús+Z (Cmd en Mac) o los botones junto a «Vista previa». Hasta 100 pasos de escenas y fuentes; un arrastre cuenta como un solo paso. Nunca quita la escena que está en directo.</p></article>
+        <article><h3>Audio de los vídeos locales</h3><p>Cada vídeo tiene su canal en el mezclador, con volumen, silencio, medidor y filtros. Empieza silenciado, suena solo en programa y llega a la grabación y a la emisión.</p></article>
+        <article><h3>Desde la 1.3.0</h3><p>Estudio por escenas al estilo OBS, Mi plataforma para compartir tu canal desde tu ordenador, destinos de emisión a Twitch, YouTube y Kick, y unos 53 MB menos de memoria en reposo.</p></article>
+      </div>
+      <div class="limits">
+        <h3>Límites conocidos</h3>
+        <ul>
+          <li>Destinos de emisión: sin probar todavía contra Twitch, YouTube ni Kick reales.</li>
+          <li>Mi plataforma: sin probar con un router real, un túnel real ni espectadores desde otra red.</li>
+          <li>Estudio: rendimiento medido con renderizado por software; falta medirlo en hardware real.</li>
+          <li>Deshacer y audio de vídeos: probados en Chromium; falta probarlos en la app de escritorio en hardware real y en Firefox.</li>
+          <li>Windows: arranque comprobado en un PC; captura, grabación y emisión en prueba. Sin instalador y con actualización manual.</li>
+        </ul>
+      </div>
+      <details class="remote-notes" id="remote-notes" hidden>
+        <summary><span>Notas publicadas en GitHub para la versión <span id="remote-notes-version"></span></span></summary>
+        <div class="body"></div>
+      </details>
+    </div>
+  </section>
+
+  <section id="preguntas" class="alt" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="center">
+        <span class="kicker">Ayuda</span>
+        <h2 class="section-title" id="faq-title">Preguntas frecuentes</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>¿De verdad es gratis?</summary>
+          <div><p>Sí. Esta edición no tiene cobros, premium, suscripciones ni donaciones, y ninguna función queda bloqueada tras un pago. Tampoco muestra anuncios.</p></div>
+        </details>
+        <details>
+          <summary>macOS dice que no puede verificar el desarrollador</summary>
+          <div><p>La app tiene firma ad hoc, pero todavía no tiene certificado Developer ID de Apple ni notarización. La primera vez: abre el <code>.dmg</code>, arrastra NEXO Live a Aplicaciones, intenta abrirla y después ve a <strong>Ajustes del Sistema → Privacidad y seguridad</strong> y pulsa <strong>Abrir igualmente</strong>. Solo hace falta una vez.</p></div>
+        </details>
+        <details>
+          <summary>Windows muestra un aviso de SmartScreen</summary>
+          <div><p>El archivo no está firmado, así que lo normal es que SmartScreen avise de que no lo reconoce: pulsa <strong>Más información</strong> y después <strong>Ejecutar de todas formas</strong>.</p><p>El <code>.exe</code> es portátil: se abre sin instalar nada y suele descomprimirse en cada apertura, así que puede tardar unos segundos. El <code>.zip</code> contiene la misma app: descomprímelo y abre <code>NEXO Live.exe</code>. Se construye desde Linux; se ha comprobado que arranca en un PC con Windows y el resto de funciones aún se está probando allí. Las actualizaciones son manuales: descarga la versión nueva desde esta página.</p></div>
+        </details>
+        <details>
+          <summary>Linux: ¿AppImage o .deb?</summary>
+          <div><p><strong>AppImage</strong> funciona en distribuciones x86_64 e incluye la actualización desde la app (probada en Mac; en Linux aún no en un equipo real): dale permiso de ejecución (<code>chmod +x NEXO-Live-*.AppImage</code>) y ábrelo. En Ubuntu 24.04 se recomienda el <strong>.deb</strong>: <code>sudo apt install ./NEXO-Live-*-linux-amd64.deb</code> (actualización manual).</p></div>
+        </details>
+        <details id="verificar">
+          <summary>¿Cómo compruebo que la descarga está intacta?</summary>
+          <div>
+            <p>Cada versión publica <code>SHA256SUMS-&lt;versión&gt;.txt</code> junto a los instaladores. Descárgalo en la misma carpeta y ejecuta:</p>
+            <ul>
+              <li>macOS: <code>shasum -a 256 -c --ignore-missing SHA256SUMS-*.txt</code></li>
+              <li>Linux: <code>sha256sum -c --ignore-missing SHA256SUMS-*.txt</code></li>
+              <li>Windows (PowerShell): <code>(Get-FileHash .\NEXO-Live-*-windows-x64-sin-firma.exe).Hash.ToLower()</code> y compara el valor con la línea del archivo en <code>SHA256SUMS-*.txt</code></li>
+            </ul>
+            <p>Las sumas acreditan que el archivo está intacto, no quién lo publicó: todavía no hay firma de autoría.</p>
+          </div>
+        </details>
+        <details>
+          <summary>¿Cómo se actualiza?</summary>
+          <div><p>En Mac (y en el AppImage de Linux, aún sin probar en un equipo real): <strong>Configuración → Canal → Actualizaciones</strong> → Buscar actualizaciones → Descargar e instalar → Reiniciar y actualizar. La app comprueba cada archivo antes de instalarlo y nunca lo hace durante un directo o una grabación. Con el <code>.deb</code> y en Windows, descarga la versión nueva desde esta página.</p></div>
+        </details>
+        <details>
+          <summary>¿Funciona en un Mac con procesador Intel?</summary>
+          <div><p>Por ahora no se publican paquetes para Mac Intel: solo para Apple Silicon (M1 o posterior).</p></div>
+        </details>
+        <details>
+          <summary>¿Necesito una cuenta en algún servicio?</summary>
+          <div><p>No. Tu cuenta y tu canal se crean en tu ordenador. Solo necesitas una cuenta en Twitch, YouTube o Kick si quieres usar los destinos de emisión, junto con su clave de emisión.</p></div>
+        </details>
+        <details>
+          <summary>¿Qué datos salen de mi ordenador?</summary>
+          <div><p>La app no envía analítica ni telemetría. Sale lo que tú emitas: el directo a los destinos que configures o a quien dejes entrar con Mi plataforma. Al buscar actualizaciones, la app consulta GitHub. Esta página está alojada en GitHub Pages y consulta la API pública de GitHub para mostrar la última versión, así que GitHub recibe la dirección IP de quien la visita, como en cualquier web.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="#inicio"><img src="favicon.svg" alt="" width="32" height="32">NEXO Live</a>
+      <p>Estudio de directo local con tu propio canal y comunidad. Edición gratuita, sin cobros.</p>
+      <p>Esta página no usa cookies ni analítica; se aloja en GitHub Pages y solo consulta la API de GitHub para conocer la última versión. Las capturas son de la app real con un canal de prueba ficticio.</p>
+    </div>
+    <nav aria-labelledby="foot-dl">
+      <h2 id="foot-dl">Descargas</h2>
+      <ul>
+        <li><a href="#descargas">Última versión</a></li>
+        <li><a href="https://github.com/elMerra/nexo-live-releases/releases">Versiones anteriores</a></li>
+        <li><a data-asset="sums" href="https://github.com/elMerra/nexo-live-releases/releases/download/v1.4.0/SHA256SUMS-1.4.0.txt">SHA256SUMS</a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="foot-help">
+      <h2 id="foot-help">Ayuda</h2>
+      <ul>
+        <li><a href="https://github.com/elMerra/nexo-live-releases#readme">README e instrucciones</a></li>
+        <li><a href="#verificar">Verificar la descarga</a></li>
+        <li><a href="#preguntas">Preguntas frecuentes</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
 </body>
 </html>
