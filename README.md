@@ -15,11 +15,11 @@ Abre la **[última versión](https://github.com/elMerra/nexo-live-releases/relea
 | macOS con Apple Silicon (M1 o posterior) | `NEXO-Live-<versión>-arm64-sin-firma.dmg` |
 | Linux x64, cualquier distribución | `NEXO-Live-<versión>-linux-x86_64.AppImage` |
 | Linux x64, Debian/Ubuntu | `NEXO-Live-<versión>-linux-amd64.deb` |
-| Windows x64 (**prueba**) | `NEXO-Live-<versión>-windows-x64-sin-firma.exe` (portátil) o `.zip` |
+| Windows x64 | `NEXO-Live-<versión>-windows-x64-sin-firma.exe` (portátil) o `.zip` |
 
 Si una release todavía no incluye el archivo de tu sistema, usa la versión anterior que sí lo tenga. No hay paquetes publicados aquí para Mac Intel.
 
-**Windows es una versión de prueba**: se ha construido desde Linux y todavía no se ha comprobado en un PC con Windows real (ver `verification-windows-x64.json`). No es un instalador: el `.exe` portátil se abre sin instalar nada y el `.zip` se descomprime y se abre `NEXO Live.exe`.
+**Windows**: se construye desde Linux (ver `verification-windows-x64.json`). Se ha comprobado que la 1.3.0 arranca en un PC con Windows; captura, grabación y emisión allí aún se están probando. No es un instalador: el `.exe` portátil se abre sin instalar nada y el `.zip` se descomprime y se abre `NEXO Live.exe`.
 
 ## Comprobar la descarga
 
@@ -46,7 +46,7 @@ Los paquetes llevan **firma ad hoc, sin certificado Developer ID de Apple ni not
 
 **Linux .deb.** Instálalo con `sudo apt install ./NEXO-Live-<versión>-linux-amd64.deb`.
 
-**Windows (prueba, sin comprobar aún en un PC real).** Al no estar firmado, lo normal es que SmartScreen avise de que el archivo no es reconocido: pulsa **Más información** y después **Ejecutar de todas formas**. El `.exe` portátil suele descomprimirse en cada apertura y puede tardar unos segundos; con el `.zip`, descomprime la carpeta y abre `NEXO Live.exe`.
+**Windows.** Al no estar firmado, lo normal es que SmartScreen avise de que el archivo no es reconocido: pulsa **Más información** y después **Ejecutar de todas formas**. El `.exe` portátil suele descomprimirse en cada apertura y puede tardar unos segundos; con el `.zip`, descomprime la carpeta y abre `NEXO Live.exe`.
 
 La primera vez que uses la cámara, el micrófono o la captura de pantalla, el sistema te pedirá permiso. Esos permisos son tuyos: NEXO Live no captura nada hasta que eliges una fuente.
 
